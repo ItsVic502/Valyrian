@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Reference - Valyrian</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="docs.html"><img src="icon.png" alt=""><span>Valyrian</span></a>
+      <nav>
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Language</p><a class="active" href="language-reference.html">Language reference</a><a href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
+        <div class="nav-section"><p class="nav-title">Tools</p><a href="cli.html">Command-line interface</a></div>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="page-header compact"><p class="eyebrow">Language</p><h1>Language reference</h1><p class="lede">Types, literals, expressions, variables, and comments.</p></header>
+
+      <section>
+        <h2>Program structure</h2>
+        <p>Source files must contain one top-level <code>Main()</code> function. Statements inside it are executed in source order.</p>
+        <pre><code><span class="keyword">Main</span>() {
+    <span class="function">print</span>(<span class="string">"Hello"</span>)
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>Types</h2>
+        <table>
+          <thead><tr><th>Keyword</th><th>Purpose</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>intr</code></td><td>Integer</td><td><code>intr count = 10</code></td></tr>
+            <tr><td><code>flt</code></td><td>Floating-point number</td><td><code>flt ratio = 1.25</code></td></tr>
+            <tr><td><code>strg</code></td><td>String</td><td><code>strg name = "Ada"</code></td></tr>
+            <tr><td><code>bool</code></td><td>Boolean</td><td><code>bool enabled = true</code></td></tr>
+            <tr><td><code>list</code></td><td>Ordered collection</td><td><code>list numbers = [1, 2, 3]</code></td></tr>
+            <tr><td><code>tupl</code></td><td>Tuple-style array</td><td><code>tupl pair = [1, "one"]</code></td></tr>
+            <tr><td><code>dict</code></td><td>Dictionary keyword</td><td>Reserved for future support</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Variables and assignment</h2>
+        <p>Declare a variable with a type keyword and initialize it with <code>=</code>. Reassign it without repeating the type.</p>
+        <pre><code><span class="type">intr</span> score = <span class="number">10</span>
+score = score + <span class="number">5</span>
+
+<span class="type">strg</span> name = <span class="string">"Ada"</span>
+<span class="type">bool</span> active = <span class="keyword">true</span></code></pre>
+      </section>
+
+      <section>
+        <h2>Expressions and operators</h2>
+        <table>
+          <thead><tr><th>Category</th><th>Operators</th></tr></thead>
+          <tbody>
+            <tr><td>Arithmetic</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td></tr>
+            <tr><td>Comparison</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td></tr>
+            <tr><td>Assignment</td><td><code>=</code></td></tr>
+          </tbody>
+        </table>
+        <p>Operator precedence follows conventional arithmetic precedence: multiplication and division are evaluated before addition and subtraction. Parentheses override precedence.</p>
+      </section>
+
+      <section>
+        <h2>Lists</h2>
+        <pre><code><span class="type">list</span> colors = [<span class="string">"red"</span>, <span class="string">"green"</span>, <span class="string">"blue"</span>]
+<span class="keyword">print</span>(colors)</code></pre>
+        <p>Lists can be iterated with a <code>for ... in</code> loop.</p>
+      </section>
+
+      <section>
+        <h2>Comments</h2>
+        <pre><code><span class="comment">// This comment continues to the end of the line</span>
+<span class="keyword">print</span>(<span class="string">"Code"</span>)</code></pre>
+      </section>
+
+      <footer class="page-footer"><a href="control-flow.html">Next: Control flow <span aria-hidden="true">→</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>
