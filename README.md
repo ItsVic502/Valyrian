@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="valyrian-docs/icon.png" alt="Valyrian logo" width="144">
+  <img src="valyrian-docs/assets/images/icon.png" alt="Valyrian logo" width="144">
   <h1>Valyrian</h1>
   <p><strong>A small language. A direct route from source to execution.</strong></p>
   <p>
@@ -10,6 +10,8 @@
     <a href="https://itsvic502.github.io/Valyrian/"><strong>Explore the documentation</strong></a>
     &nbsp;·&nbsp;
     <a href="https://github.com/ItsVic502/Valyrian/tree/main/examples">Browse examples</a>
+    &nbsp;·&nbsp;
+    <a href="ISSUES.md">Report a bug or request a feature</a>
   </p>
   <p>
     <a href="https://dotnet.microsoft.com/">
@@ -53,7 +55,8 @@ Find the outputs in `builds\classic\win-x64` and `builds\portable\win-x64`.
 | Resource | Link |
 | --- | --- |
 | Documentation and language reference | [Valyrian website](https://itsvic502.github.io/Valyrian/) |
-| Standard library | [Library reference](https://itsvic502.github.io/Valyrian/standard-library.html) |
+| Standard library | [Library reference](https://itsvic502.github.io/Valyrian/pages/standard-library.html) |
 | Visual Studio Code support | [Extension source](valyrian-vscode/) |
+| Issue reports and project scope | [How to open an issue](ISSUES.md) |
 | Examples | [Example programs](examples/) |
 | License | [MIT License](LICENSE.txt) |

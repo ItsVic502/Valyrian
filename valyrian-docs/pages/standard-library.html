@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Standard Library - Valyrian</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
   <div class="docs-layout">
     <aside class="sidebar">
-      <a class="sidebar-brand" href="docs.html"><img src="icon.png" alt=""><span>Valyrian</span></a>
+      <a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a>
       <nav>
-        <div class="nav-section"><p class="nav-title">Introduction</p><a href="index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
         <div class="nav-section"><p class="nav-title">Language</p><a href="language-reference.html">Language reference</a><a class="active" href="standard-library.html">Standard library</a><a href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
         <div class="nav-section"><p class="nav-title">Tools</p><a href="cli.html">Command-line interface</a></div>
       </nav>
@@ -25,7 +25,7 @@
 
       <section>
         <h2>Using a module</h2>
-        <p>Standard-library modules are available to every Valyrian program. Call their methods by module name; you do not need an <code>import</code> statement. The <code>import</code> statement is for other <code>.vy</code> source files.</p>
+        <p>Standard-library modules are available to every Valyrian program. Call their methods by module name; you do not need an <code>import</code> statement. The <code>import</code> directive is for other <code>.vy</code> source files. Put runnable statements inside a method in a class.</p>
         <pre><code>class Program {
     def void Main() {
         flt root = MathModule.sqrt(81)
@@ -69,14 +69,22 @@
             <tr><td><code>JsonModule.parse(json)</code></td><td>Parse a JSON object into a dictionary. Returns null when the JSON value is null.</td></tr>
           </tbody>
         </table>
-        <pre><code>strg json = JsonModule.stringify("hello")
-print(json)</code></pre>
+        <pre><code>class Program {
+    def void Main() {
+        strg json = JsonModule.stringify("hello")
+        print(json)
+    }
+}</code></pre>
       </section>
 
       <section>
         <h2>SqlModule</h2>
-        <p><code>SqlModule.execute(connectionString, query)</code> opens a SQLite connection and executes a statement that does not return rows, such as a <code>CREATE TABLE</code>, <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code> statement. The connection is closed after each call.</p>
-        <pre><code>SqlModule.execute("Data Source=app.db", "CREATE TABLE notes (text TEXT)")</code></pre>
+        <p><code>SqlModule.execute(connectionString, query)</code> opens a SQLite connection and executes a statement that does not return rows, such as a <code>CREATE TABLE</code>, <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code> statement. The connection is closed after each call. This API does not return query results.</p>
+        <pre><code>class Program {
+    def void Main() {
+        SqlModule.execute("Data Source=app.db", "CREATE TABLE notes (text TEXT)")
+    }
+}</code></pre>
       </section>
 
       <section>

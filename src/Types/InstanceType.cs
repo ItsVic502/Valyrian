@@ -8,7 +8,6 @@ public class InstanceType : IValyrianType
     public string TypeName => "inst";
     public string ClassName { get; }
     
-    // Internal storage for instance fields (e.g. "@age" -> value).
     private readonly Dictionary<string, object?> _fields = new(StringComparer.Ordinal);
 
     object IValyrianType.RawValue => _fields;

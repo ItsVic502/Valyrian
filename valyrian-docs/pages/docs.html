@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Official documentation for the Valyrian programming language.">
   <title>Valyrian Documentation</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
   <div class="docs-layout">
     <aside class="sidebar">
       <a class="sidebar-brand" href="docs.html" aria-label="Valyrian documentation home">
-        <img src="icon.png" alt="">
+        <img src="../assets/images/icon.png" alt="">
         <span>Valyrian</span>
       </a>
 
       <nav aria-label="Documentation navigation">
         <div class="nav-section">
           <p class="nav-title">Introduction</p>
-          <a href="index.html">Home</a>
+          <a href="../index.html">Home</a>
           <a class="active" href="docs.html">Overview</a>
           <a href="getting-started.html">Getting started</a>
         </div>
@@ -26,6 +26,7 @@
         <div class="nav-section">
           <p class="nav-title">Language</p>
           <a href="language-reference.html">Language reference</a>
+          <a href="keyword-reference.html">Keyword reference</a>
           <a href="standard-library.html">Standard library</a>
           <a href="control-flow.html">Control flow</a>
           <a href="examples.html">Examples</a>
@@ -34,6 +35,7 @@
         <div class="nav-section">
           <p class="nav-title">Tools</p>
           <a href="cli.html">Command-line interface</a>
+          <a href="extension-install.html">VS Code extension</a>
         </div>
       </nav>
     </aside>
@@ -43,8 +45,8 @@
         <p class="eyebrow">Valyrian documentation</p>
         <h1>Build small programs without boilerplate.</h1>
         <p class="lede">
-          Valyrian is a small, portable `.vy` language implemented as a direct
-          interpreter for the .NET 10 platform.
+          Valyrian is a small `.vy` language that turns source into generated
+          C# and compiles it in memory with Roslyn on .NET 10.
         </p>
         <div class="button-row">
           <a class="button primary" href="getting-started.html">Get started</a>
@@ -71,7 +73,12 @@
         <a class="topic-card" href="control-flow.html">
           <span class="topic-number">03</span>
           <h2>Control flow</h2>
-          <p>Use conditions, loops, exception handling, and `goto`.</p>
+          <p>Use implemented loops and jumps, and see which control keywords are still reserved.</p>
+        </a>
+        <a class="topic-card" href="extension-install.html">
+          <span class="topic-number">05</span>
+          <h2>VS Code extension</h2>
+          <p>Package and install Valyrian language support from a VSIX file.</p>
         </a>
       </section>
 
@@ -80,8 +87,8 @@
         <p>
           Valyrian uses explicit, short type keywords and block-delimited source
           syntax. It is designed to be straightforward to read while preserving
-          enough structure for variables, expressions, loops, conditions, and
-          basic error handling.
+          enough structure for variables, expressions, classes, methods, and
+          supported loops.
         </p>
 
         <table>
@@ -89,24 +96,32 @@
             <tr><th>Capability</th><th>Description</th></tr>
           </thead>
           <tbody>
-            <tr><td>Direct interpreter</td><td>Lexes and parses `.vy` source before executing it directly.</td></tr>
-            <tr><td>Portable runtime</td><td>Built with .NET 10 and publishable for Windows, Linux, and macOS.</td></tr>
-            <tr><td>Small syntax</td><td>A concise set of types and statements for learning and scripting.</td></tr>
-            <tr><td>Global tool</td><td>Install once and run Valyrian programs from any terminal.</td></tr>
+            <tr><td>In-memory execution</td><td>Parses `.vy` source, generates C#, and compiles it in memory with Roslyn.</td></tr>
+            <tr><td>.NET 10 runtime</td><td>Build and execute Valyrian programs with the .NET 10 SDK or runtime.</td></tr>
+            <tr><td>Small syntax</td><td>Classes, methods, explicit types, lists, and implemented loops.</td></tr>
+            <tr><td>Source imports</td><td>Load related `.vy` files using relative `import` directives.</td></tr>
           </tbody>
         </table>
+      </section>
+
+      <section>
+        <h2>Editor support and execution</h2>
+        <p>The VS Code extension associates <code>.vy</code> files with Valyrian, highlights the syntax, and offers keyword completions. It is an editor aid, not the interpreter: install the .NET 10 SDK and use the command line to run a program.</p>
+        <p><a href="extension-install.html">Install the VS Code extension →</a></p>
       </section>
 
       <section>
         <h2>Hello, Valyrian</h2>
         <div class="code-block">
           <div class="code-title">hello.vy</div>
-          <pre><code><span class="keyword">Main</span>() {
-    <span class="type">strg</span> message = <span class="string">"Hello, Valyrian!"</span>
-    <span class="function">print</span>(message)
+          <pre><code>          <span class="keyword">class</span> Program {
+              <span class="keyword">def</span> <span class="type">void</span> Main() {
+                  <span class="type">strg</span> message = <span class="string">"Hello, Valyrian!"</span>
+                  <span class="function">print</span>(message)
+              }
 }</code></pre>
         </div>
-        <pre><code>$ valyrian run --file hello.vy
+        <pre><code>$ dotnet run -- run --file hello.vy
 Hello, Valyrian!</code></pre>
       </section>
 

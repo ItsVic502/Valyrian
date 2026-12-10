@@ -53,7 +53,6 @@ public static class IntegerMethods
             throw new ArgumentException("Method 'mod' expects a divisor argument.");
         },
 
-        // Bitwise operations.
         ["bitAnd"] = (instance, args) =>
         {
             if (args.Length > 0 && args[0] is int other)

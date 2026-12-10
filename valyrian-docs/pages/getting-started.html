@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Getting Started - Valyrian</title><link rel="stylesheet" href="../css/style.css"></head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a>
+      <nav>
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a class="active" href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Language</p><a href="language-reference.html">Language reference</a><a href="standard-library.html">Standard library</a><a href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
+        <div class="nav-section"><p class="nav-title">Tools</p><a href="cli.html">Command-line interface</a><a href="extension-install.html">VS Code extension</a></div>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="page-header compact"><p class="eyebrow">Introduction</p><h1>Getting started</h1><p class="lede">Create and run your first Valyrian program.</p></header>
+
+      <section>
+        <h2>Prerequisites</h2>
+        <p>Install the <strong>.NET 10 SDK</strong> to build and run Valyrian from source. Check the installation in a terminal with <code>dotnet --version</code>; the reported major version should be 10.</p>
+      </section>
+
+      <section>
+        <h2>Run from source</h2>
+        <p>Clone the repository and execute the sample program from the repository root:</p>
+        <pre><code>git clone https://github.com/ItsVic502/Valyrian.git
+cd Valyrian
+dotnet run -- run --file .\examples\main.vy</code></pre>
+      </section>
+
+      <section>
+        <h2>Create a program</h2>
+        <p>Create a file named <code>hello.vy</code> in your working directory. Every runnable source file needs a <code>Program</code> class with a <code>Main</code> method:</p>
+        <pre><code><span class="keyword">class</span> Program {
+    <span class="keyword">def</span> <span class="type">void</span> Main() {
+        <span class="type">strg</span> message = <span class="string">"Hello, Valyrian!"</span>
+        <span class="function">print</span>(message)
+    }
+}</code></pre>
+        <p>From the repository root, run the file through the .NET project:</p>
+        <pre><code>dotnet run -- run --file .\hello.vy</code></pre>
+        <p>The CLI also accepts the file path directly after the executable. See the <a href="cli.html">CLI guide</a> for both forms and publishing instructions.</p>
+      </section>
+
+      <section>
+        <h2>Use multiple source files</h2>
+        <p>A program can be split into small files. Keep the files in the same folder to start with:</p>
+        <pre><code>my-first-program/
+  main.vy
+  utils.vy</code></pre>
+        <p>Put this line near the top of <code>main.vy</code>. It tells Valyrian to load <code>utils.vy</code> too:</p>
+        <pre><code>import "utils.vy"
+
+class Program {
+    def void Main() {
+        Helper h = Helper()
+        h.sayHello()
+    }
+}</code></pre>
+        <p>Now put this class in <code>utils.vy</code>:</p>
+        <pre><code>class Helper {
+    def void sayHello() {
+        print("Hello from the other file!")
+    }
+}</code></pre>
+        <p>Save both files, then run <code>main.vy</code> from your terminal. If you are in the Valyrian repository, use:</p>
+        <pre><code>dotnet run -- run --file .\my-first-program\main.vy</code></pre>
+        <p>You can also write <code>import utils</code> instead. For example, <code>import tools.math</code> loads <code>tools\math.vy</code>. Import paths start in the folder of the file that contains the import, so imported files can import their own helpers.</p>
+        <p>For a ready-made example, run <code>dotnet run -- run --file .\examples\main.vy</code>. Its <code>main.vy</code> imports <code>utils.vy</code>.</p>
+      </section>
+
+      <section>
+        <h2>Install editor support</h2>
+        <p>The VS Code extension adds `.vy` file recognition, syntax highlighting, comment and bracket handling, and keyword completions. It does not run programs; use the .NET CLI for that.</p>
+        <p>Follow the <a href="extension-install.html">VS Code extension installation guide</a> to package and install it from a VSIX file.</p>
+      </section>
+
+      <footer class="page-footer"><a href="language-reference.html">Next: Language reference <span aria-hidden="true">→</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>

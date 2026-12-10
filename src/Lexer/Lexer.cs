@@ -42,14 +42,12 @@ public class Lexer
 
         while (_current != null)
         {
-            // Ignore whitespace.
             if (char.IsWhiteSpace(_current.Value))
             {
                 Advance();
                 continue;
             }
 
-            // Single-line comments (//).
             if (_current == '/' && Peek() == '/')
             {
                 while (_current != null && _current != '\n')
@@ -57,7 +55,6 @@ public class Lexer
                 continue;
             }
 
-            // C-style multiline comments (/* ... */).
             if (_current == '/' && Peek() == '*')
             {
                 Advance(); Advance();
@@ -69,12 +66,11 @@ public class Lexer
                 continue;
             }
 
-            // Identifiers prefixed with an at sign (e.g. @this, @age).
             if (_current == '@')
             {
                 int startCol = _column;
                 int startPos = _position;
-                Advance(); // Skip '@'.
+                Advance();
                 while (_current != null && (char.IsLetterOrDigit(_current.Value) || _current == '_'))
                 {
                     Advance();
@@ -84,28 +80,24 @@ public class Lexer
                 continue;
             }
 
-            // Keywords and regular identifiers.
             if (char.IsLetter(_current.Value) || _current == '_')
             {
                 tokens.Add(ReadIdentifierOrKeyword());
                 continue;
             }
 
-            // Numbers (integers and floating-point values).
             if (char.IsDigit(_current.Value))
             {
                 tokens.Add(ReadNumber());
                 continue;
             }
 
-            // String literals.
             if (_current == '"')
             {
                 tokens.Add(ReadString());
                 continue;
             }
 
-            // Multi-character operators (||, ==, <=, >=, !=).
             if (_current == '|' && Peek() == '|')
             {
                 int startCol = _column;
@@ -142,7 +134,6 @@ public class Lexer
                 continue;
             }
 
-            // Single-character symbols.
             var (tokenType, symbolLength) = _current.Value switch
             {
                 '{' => (TokenType.LeftBrace, 1),
@@ -246,7 +237,7 @@ public class Lexer
     private Token ReadString()
     {
         int startCol = _column;
-        Advance(); // Skip the opening quotation mark.
+        Advance();
         int startPos = _position;
 
         while (_current != null && _current != '"')

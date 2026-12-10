@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Literal and Field Keywords - Valyrian</title><link rel="stylesheet" href="../css/style.css"></head>
+<body><div class="docs-layout">
+  <aside class="sidebar"><a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a><nav><div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div><div class="nav-section"><p class="nav-title">Keywords</p><a href="keyword-reference.html">Keyword reference</a><a href="declaration-keywords.html">Declarations</a><a href="type-keywords.html">Types</a><a href="control-keywords.html">Control flow</a><a class="active" href="literal-keywords.html">Literals and fields</a></div></nav></aside>
+  <main class="content">
+    <header class="page-header compact"><p class="eyebrow">Keyword category</p><h1>Literal keywords and fields</h1><p class="lede">Boolean literals, number/string literals, and <code>@</code>-prefixed instance fields.</p></header>
+    <section><h2>Boolean literals</h2><table><thead><tr><th>Keyword</th><th>Value</th></tr></thead><tbody><tr><td><code>true</code></td><td>Boolean true</td></tr><tr><td><code>false</code></td><td>Boolean false</td></tr></tbody></table><pre><code><span class="type">bool</span> ready = <span class="keyword">true</span></code></pre></section>
+    <section><h2>Number and string literals</h2><p>A number containing a decimal point is a float; whole numbers are integers. Strings use double quotes.</p><pre><code><span class="type">intr</span> whole = <span class="number">42</span>
+<span class="type">flt</span> decimal = <span class="number">3.14</span>
+<span class="type">strg</span> name = <span class="string">"Ada"</span></code></pre></section>
+    <section><h2><code>@</code> instance fields</h2><p>Prefix a dynamic instance field with <code>@</code>. Read and assign fields by the same name.</p><pre><code><span class="keyword">class</span> Person {
+    <span class="keyword">def</span> <span class="type">void</span> setAge(<span class="type">intr</span> age) {
+        @age = age
+    }
+}</code></pre></section>
+    <section><h2>Comments</h2><pre><code><span class="comment">// Line comment</span>
+<span class="comment">/* Block comment */</span></code></pre></section>
+    <footer class="page-footer"><a href="language-reference.html">Back to language reference <span aria-hidden="true">→</span></a></footer>
+  </main>
+</div></body>
+</html>

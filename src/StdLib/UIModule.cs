@@ -28,7 +28,6 @@ public class ValyrianApp : Application
 
     public override void Initialize()
     {
-        // Initialize the Avalonia application.
     }
 
     public override void OnFrameworkInitializationCompleted()

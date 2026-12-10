@@ -35,18 +35,14 @@ class Program
 
         try
         {
-            // Automatically resolve imports and combine the source from multiple files.
             string sourceCode = ModuleLoader.LoadFileWithImports(filePath);
 
-            // 1. Lexer
             var lexer = new Lexer(sourceCode);
             var tokens = lexer.Tokenize();
 
-            // 2. Parser
             var parser = new Parser(tokens);
             var ast = parser.Parse();
 
-            // 3. Code Generation & Execution
             var codegen = new CodeGenerator(ast);
             codegen.CompileAndRun();
         }

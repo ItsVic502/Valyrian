@@ -3,36 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Valyrian is a small, portable programming language for .NET 10.">
-  <title>Valyrian - Small Language, Big Possibilities</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Valyrian is a small, evolving programming language for .NET 10. Explore the language, guides, examples, and VS Code support.">
+  <meta name="theme-color" content="#09090b">
+  <title>Valyrian — Write clearly. Run directly.</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="public-page">
   <header class="public-header">
     <a class="public-brand" href="index.html" aria-label="Valyrian home">
-      <img src="icon.png" alt="">
+      <img src="assets/images/icon.png" alt="">
       <span>Valyrian</span>
     </a>
     <nav class="public-nav" aria-label="Main navigation">
       <a class="active" href="index.html">Home</a>
-      <a href="docs.html">Documentation</a>
-      <a href="team.html">Team</a>
-      <a class="nav-button" href="getting-started.html">Get started</a>
+      <a href="pages/docs.html">Documentation</a>
+      <a href="pages/team.html">Team</a>
+      <a class="nav-button" href="pages/getting-started.html">Get started</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Programming language for .NET</p>
-        <h1>Simple syntax.<br><span>Direct execution.</span></h1>
+        <p class="eyebrow">A language project for .NET</p>
+        <h1>Write clearly.<br><span>Run directly.</span></h1>
         <p class="hero-lede">
-          Valyrian is a lightweight `.vy` language with explicit types,
-          readable control flow, and a portable interpreter built with .NET 10.
+          Valyrian is a small `.vy` language with explicit types, readable syntax,
+          and a direct runtime built on .NET 10.
         </p>
         <div class="button-row">
-          <a class="button primary" href="getting-started.html">Start building</a>
-          <a class="button secondary" href="docs.html">Read the docs</a>
+          <a class="button primary" href="pages/getting-started.html">Start building</a>
+          <a class="button secondary" href="pages/docs.html">Read the docs</a>
         </div>
       </div>
 
@@ -41,17 +42,25 @@
           <span></span><span></span><span></span>
           <p>hello.vy</p>
         </div>
-        <pre><code><span class="keyword">Main</span>() {
-    <span class="type">strg</span> message =
-        <span class="string">"Hello, Valyrian!"</span>
-
-    <span class="function">print</span>(message)
+        <pre><code><span class="keyword">class</span> Program {
+    <span class="keyword">def</span> <span class="type">void</span> Main() {
+        <span class="type">strg</span> message =
+            <span class="string">"Hello, Valyrian!"</span>
+        <span class="function">print</span>(message)
+    }
 }</code></pre>
         <div class="terminal-output">
           <span>$</span> valyrian run hello.vy
           <strong>Hello, Valyrian!</strong>
         </div>
       </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Project highlights">
+      <div><strong>.NET 10</strong><span>Modern runtime</span></div>
+      <div><strong>1 command</strong><span>From source to execution</span></div>
+      <div><strong>.vy</strong><span>Single-file programs</span></div>
+      <div><strong>3 platforms</strong><span>Windows, Linux, macOS</span></div>
     </section>
 
     <section class="feature-strip" aria-label="Valyrian features">
@@ -63,7 +72,7 @@
       <article>
         <span class="feature-icon">02</span>
         <h2>Direct execution</h2>
-        <p>Lex, parse, and run `.vy` source without an intermediate C# compile step.</p>
+        <p>Translate `.vy` source and compile the generated C# in memory with Roslyn.</p>
       </article>
       <article>
         <span class="feature-icon">03</span>
@@ -78,27 +87,41 @@
         <h2>A complete path from first line to real script.</h2>
       </div>
       <div class="home-action-grid">
-        <a href="language-reference.html">
+        <a href="pages/language-reference.html">
           <span>Language reference</span>
           <strong>Types, expressions, and operators <b>→</b></strong>
         </a>
-        <a href="control-flow.html">
+        <a href="pages/control-flow.html">
           <span>Control flow</span>
           <strong>Conditions and loops <b>→</b></strong>
         </a>
-        <a href="cli.html">
+        <a href="pages/cli.html">
           <span>Command line</span>
           <strong>Run and publish programs <b>→</b></strong>
         </a>
       </div>
     </section>
+
+    <section class="project-note">
+      <div class="project-note-mark" aria-hidden="true">V</div>
+      <div class="project-note-copy">
+        <p class="eyebrow">An open project, still growing</p>
+        <h2>Built for curiosity.<br><span>Improved in the open.</span></h2>
+        <p>I created Valyrian primarily for my own learning and use. It's experimental, features are still evolving, and bugs are expected. Clear, kind reports help make it better.</p>
+      </div>
+      <div class="project-note-actions">
+        <a class="button primary" href="https://github.com/ItsVic502/Valyrian/issues">Browse issues <span aria-hidden="true">↗</span></a>
+        <a class="issue-guide-link" href="https://github.com/ItsVic502/Valyrian/blob/main/ISSUES.md">How to report a bug <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="public-footer">
-    <a class="public-brand" href="index.html"><img src="icon.png" alt=""><span>Valyrian</span></a>
+    <a class="public-brand" href="index.html"><img src="assets/images/icon.png" alt=""><span>Valyrian</span></a>
     <div>
-      <a href="docs.html">Documentation</a>
-      <a href="team.html">Team</a>
+      <a href="pages/docs.html">Documentation</a>
+      <a href="pages/team.html">Team</a>
+      <a href="https://github.com/ItsVic502/Valyrian/blob/main/ISSUES.md">Issues</a>
       <a href="https://github.com/ItsVic502/Valyrian">GitHub</a>
     </div>
   </footer>

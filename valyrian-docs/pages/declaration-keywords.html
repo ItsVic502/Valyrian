@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Declaration Keywords - Valyrian</title><link rel="stylesheet" href="../css/style.css"></head>
+<body><div class="docs-layout">
+  <aside class="sidebar">
+    <a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a>
+    <nav><div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div><div class="nav-section"><p class="nav-title">Keywords</p><a href="keyword-reference.html">Keyword reference</a><a class="active" href="declaration-keywords.html">Declarations</a><a href="type-keywords.html">Types</a><a href="control-keywords.html">Control flow</a><a href="literal-keywords.html">Literals and fields</a></div></nav>
+  </aside>
+  <main class="content">
+    <header class="page-header compact"><p class="eyebrow">Keyword category</p><h1>Declaration keywords</h1><p class="lede">Declare classes and methods, and describe instance construction.</p></header>
+    <section><h2><code>class</code></h2><p>Declares a type. Put methods and a <code>Program.Main()</code> entry point inside a class body.</p><pre><code><span class="keyword">class</span> Program {
+    <span class="keyword">def</span> <span class="type">void</span> Main() {
+        <span class="function">print</span>(<span class="string">"Hello"</span>)
+    }
+}</code></pre></section>
+    <section><h2><code>def</code></h2><p>Begins a method declaration. The return type comes before the method name.</p><pre><code><span class="keyword">def</span> <span class="type">intr</span> doubleValue(<span class="type">intr</span> value) {
+    <span class="keyword">return</span> value * <span class="number">2</span>
+}</code></pre></section>
+    <section><h2><code>override</code></h2><p>The parser accepts <code>override def</code>, but generated methods are not connected to a base-class override system yet. Treat this keyword as reserved for future support.</p></section>
+    <section><h2><code>inst</code></h2><p><code>inst</code> is recognized by the lexer and declaration parser, but it does not currently map to a usable generated type. Use a class name directly for working instance declarations, such as <code>Helper helper = Helper()</code>.</p></section>
+    <section><h2>Source imports</h2><p>Use <code>import</code> at the start of a source file to include another <code>.vy</code> file. Imports are resolved before lexing.</p><pre><code><span class="keyword">import</span> <span class="string">"utils.vy"</span></code></pre></section>
+    <footer class="page-footer"><a href="type-keywords.html">Next: Type keywords <span aria-hidden="true">→</span></a></footer>
+  </main>
+</div></body>
+</html>

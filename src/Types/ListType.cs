@@ -6,7 +6,7 @@ namespace Valyrian.Types;
 public class ListType : IValyrianType
 {
     public string TypeName => "list";
-    public string ElementType { get; } // e.g. "intr", "strg", etc.
+    public string ElementType { get; }
     public List<IValyrianType> Elements { get; }
 
     object IValyrianType.RawValue => Elements;

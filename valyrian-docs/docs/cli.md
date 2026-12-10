@@ -1,19 +1,24 @@
 # Command-Line Interface
 
-Run a Valyrian program:
+## Run a program
 
-```text
-valyrian run --file program.vy
-valyrian program.vy
+From the repository root, run a sample using the .NET 10 SDK:
+
+```powershell
+dotnet run -- run --file .\examples\main.vy
 ```
 
-Run with the .NET SDK:
+The CLI also accepts the input path directly:
 
-```text
-dotnet run -- run --file program.vy
+```powershell
+dotnet run -- .\examples\main.vy
 ```
 
-Run the CLI without arguments to display usage:
+The `--` separates options for `dotnet run` from arguments passed to Valyrian.
+If you have the executable available, substitute `valyrian` for
+`dotnet run --`. Quote file paths containing spaces.
+
+Run the CLI with no arguments to display supported command forms:
 
 ```text
 Valyrian CLI usage:
@@ -21,20 +26,30 @@ Valyrian CLI usage:
   valyrian <my_program.vy>
 ```
 
-Usage output does not pause for a key press.
+There are no separate `--help` or version commands at this time. Missing files
+and parse or runtime failures are printed as errors in the terminal.
 
-Build both Windows versions from the repository root:
+## Imports
 
-```text
-dev\build.bat
+An `import "relative-path.vy"` directive loads source relative to the file
+containing the import. Imports can be nested. See the `examples/main.vy` and
+`examples/utils.vy` pair.
+
+## Build for Windows
+
+Run the build script from the repository root:
+
+```powershell
+.\dev\build.bat
 ```
 
-The script writes the framework-dependent classic build to
-`builds\classic\win-x64` and the self-contained portable build to
-`builds\portable\win-x64`.
+It publishes a framework-dependent build to `builds\classic\win-x64` and a
+self-contained build to `builds\portable\win-x64`. The former requires the
+matching .NET runtime on its destination machine; the latter includes it.
+This script targets Windows x64.
 
 To publish the portable version directly:
 
-```text
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o builds/portable/win-x64
+```powershell
+dotnet publish .\Valyrian.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o .\builds\portable\win-x64
 ```

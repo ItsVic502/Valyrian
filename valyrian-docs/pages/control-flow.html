@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Control Flow - Valyrian</title><link rel="stylesheet" href="../css/style.css"></head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a>
+      <nav>
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Language</p><a href="language-reference.html">Language reference</a><a href="keyword-reference.html">Keyword reference</a><a href="standard-library.html">Standard library</a><a class="active" href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
+        <div class="nav-section"><p class="nav-title">Tools</p><a href="cli.html">Command-line interface</a></div>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="page-header compact"><p class="eyebrow">Language</p><h1>Control flow</h1><p class="lede">Repeat work, iterate over collections, and return or jump from methods.</p></header>
+
+      <section><h2>Supported control flow</h2><p><code>alonga</code>, <code>foreach</code>, <code>goto</code>, and <code>return</code> are currently implemented. The lexer recognizes <code>if</code>, <code>else</code>, <code>for</code>, <code>try</code>, and <code>catch</code>, but the parser does not yet execute them.</p></section>
+
+      <section><h2>The <code>alonga</code> loop</h2><p><code>alonga</code> repeats while its condition remains true.</p><pre><code><span class="type">intr</span> count = <span class="number">0</span>
+<span class="keyword">alonga</span> (count &lt; <span class="number">3</span>) {
+    <span class="function">print</span>(count)
+    count = count + <span class="number">1</span>
+}</code></pre></section>
+
+      <section><h2>Foreach loop</h2><pre><code><span class="type">list</span> values = [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]
+
+<span class="keyword">foreach</span> value <span class="keyword">in</span> values {
+    <span class="function">print</span>(value)
+}</code></pre></section>
+
+      <section><h2><code>goto</code></h2><p><code>goto</code> jumps to a numbered statement in the current method body. Statement numbers begin at 1.</p><pre><code><span class="keyword">class</span> Program {
+    <span class="keyword">def</span> <span class="type">void</span> Main() {
+        <span class="keyword">goto</span> <span class="number">3</span>
+        <span class="function">print</span>(<span class="string">"Skipped"</span>)
+        <span class="function">print</span>(<span class="string">"Reached"</span>)
+    }
+}</code></pre></section>
+
+      <footer class="page-footer"><a href="examples.html">Next: Examples <span aria-hidden="true">→</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>

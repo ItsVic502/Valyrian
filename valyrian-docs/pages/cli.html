@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Command-Line Interface - Valyrian</title><link rel="stylesheet" href="../css/style.css"></head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a>
+      <nav>
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Language</p><a href="language-reference.html">Language reference</a><a href="standard-library.html">Standard library</a><a href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
+        <div class="nav-section"><p class="nav-title">Tools</p><a class="active" href="cli.html">Command-line interface</a></div>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="page-header compact"><p class="eyebrow">Tools</p><h1>Command-line interface</h1><p class="lede">Run a source file, include other files, and publish framework-dependent or self-contained builds.</p></header>
+
+      <section>
+        <h2>Run a program</h2>
+        <p>From the repository root, run the interpreter through the .NET SDK:</p>
+        <pre><code>dotnet run -- run --file .\examples\main.vy</code></pre>
+        <p>The <code>--</code> separates arguments for the Valyrian program from arguments for <code>dotnet run</code>. The interpreter accepts either the explicit <code>run --file</code> form or a source path directly:</p>
+        <pre><code>dotnet run -- .\examples\main.vy</code></pre>
+        <p>If you have built or installed the executable, use the same forms with <code>valyrian</code> instead of <code>dotnet run --</code>. Quote paths that contain spaces.</p>
+      </section>
+      <section>
+        <h2>Usage output</h2>
+        <p>Run the executable with no arguments to print the supported command forms:</p>
+        <pre><code>Valyrian CLI usage:
+  valyrian run --file &lt;my_program.vy&gt;
+  valyrian &lt;my_program.vy&gt;</code></pre>
+        <p>The CLI currently does not provide separate <code>--help</code> or version commands.</p>
+      </section>
+      <section>
+        <h2>Source files and imports</h2>
+        <p>The input path identifies the starting <code>.vy</code> file. Lines beginning with <code>import "path.vy"</code> load additional source files relative to the importing file; imports can be nested. See the <a href="getting-started.html">multi-file example</a>.</p>
+        <p>Missing input files and syntax/runtime failures are printed as errors in the terminal.</p>
+      </section>
+
+      <section>
+        <h2>Build for Windows</h2>
+        <p>Run the supplied script from the repository root to publish both variants:</p>
+        <pre><code>.\dev\build.bat</code></pre>
+        <table><thead><tr><th>Build</th><th>Output folder</th><th>Runtime requirement</th></tr></thead><tbody><tr><td>Classic</td><td><code>builds\classic\win-x64</code></td><td>.NET runtime installed on the target machine</td></tr><tr><td>Portable</td><td><code>builds\portable\win-x64</code></td><td>Self-contained; includes the .NET runtime</td></tr></tbody></table>
+        <p>To publish only the portable Windows build:</p>
+        <pre><code>dotnet publish .\Valyrian.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o .\builds\portable\win-x64</code></pre>
+        <p>The release script and command above target Windows x64. Publishing for another runtime requires changing the runtime identifier.</p>
+      </section>
+
+      <section>
+        <h2>VS Code extension</h2>
+        <p>For `.vy` file support in Visual Studio Code, package and install the extension separately. It provides editor features but does not execute programs.</p>
+        <p><a href="extension-install.html">Read the VS Code extension installation guide →</a></p>
+      </section>
+
+      <footer class="page-footer"><a href="examples.html">Browse examples <span aria-hidden="true">→</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>

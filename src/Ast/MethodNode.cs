@@ -4,7 +4,7 @@ namespace Valyrian.Ast;
 
 public class MethodNode
 {
-    public string ReturnType { get; set; } = "void"; // Can be a union type, e.g. "str || void".
+    public string ReturnType { get; set; } = "void";
     public string Name { get; set; } = string.Empty;
     public bool IsOverride { get; set; }
     public List<ParameterNode> Parameters { get; set; } = new();

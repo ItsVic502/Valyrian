@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Control Keywords - Valyrian</title><link rel="stylesheet" href="../css/style.css"></head>
+<body><div class="docs-layout">
+  <aside class="sidebar"><a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a><nav><div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div><div class="nav-section"><p class="nav-title">Keywords</p><a href="keyword-reference.html">Keyword reference</a><a href="declaration-keywords.html">Declarations</a><a href="type-keywords.html">Types</a><a class="active" href="control-keywords.html">Control flow</a><a href="literal-keywords.html">Literals and fields</a></div></nav></aside>
+  <main class="content">
+    <header class="page-header compact"><p class="eyebrow">Keyword category</p><h1>Control keywords</h1><p class="lede">Repeat work, select a collection value, jump to a labeled line, or return from a method.</p></header>
+    <section><h2>Implemented control keywords</h2><table><thead><tr><th>Keyword</th><th>Behavior</th></tr></thead><tbody><tr><td><code>alonga</code></td><td>Repeats while an expression is true.</td></tr><tr><td><code>foreach</code></td><td>Repeats once for every item in a collection.</td></tr><tr><td><code>in</code></td><td>Separates the loop variable from the collection in <code>foreach</code>.</td></tr><tr><td><code>goto</code></td><td>Jumps to a numbered statement inside the generated method body.</td></tr><tr><td><code>return</code></td><td>Returns an optional expression from a method.</td></tr></tbody></table></section>
+    <section><h2><code>alonga</code></h2><pre><code><span class="type">intr</span> count = <span class="number">0</span>
+<span class="keyword">alonga</span> (count &lt; <span class="number">3</span>) {
+    <span class="function">print</span>(count)
+    count = count + <span class="number">1</span>
+}</code></pre></section>
+    <section><h2><code>foreach ... in</code></h2><pre><code><span class="type">list</span> values = [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>]
+<span class="keyword">foreach</span> value <span class="keyword">in</span> values {
+    <span class="function">print</span>(value)
+}</code></pre></section>
+    <section><h2><code>return</code></h2><pre><code><span class="keyword">def</span> <span class="type">intr</span> addOne(<span class="type">intr</span> value) {
+    <span class="keyword">return</span> value + <span class="number">1</span>
+}</code></pre></section>
+    <section><h2>Reserved but not yet executable</h2><p><code>if</code>, <code>else</code>, <code>for</code>, <code>try</code>, and <code>catch</code> are recognized by the lexer but are not implemented by the parser. Avoid relying on them in running programs.</p></section>
+    <footer class="page-footer"><a href="literal-keywords.html">Next: Literal keywords <span aria-hidden="true">→</span></a></footer>
+  </main>
+</div></body>
+</html>

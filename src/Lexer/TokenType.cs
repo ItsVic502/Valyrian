@@ -26,36 +26,36 @@ public enum TokenType
     TypeTupl,
     TypeVoid,
 
-    Identifier,          // ex: Dawg, sound, tiles
-    AtIdentifier,        // ex: @this, @age, @type
-    StringLiteral,       // ex: "dog"
-    NumberLiteral,       // ex: 17, 98.5
-    BooleanLiteral,      // true, false
+    Identifier,
+    AtIdentifier,
+    StringLiteral,
+    NumberLiteral,
+    BooleanLiteral,
 
-    Assign,              // =
-    Plus,                // +
-    Minus,               // -
-    Multiply,            // *
-    Divide,              // /
-    Dot,                 // . 
-    Comma,               // ,
-    Colon,               // :
-    DoubleColon,         // ::
-    OrOperator,          // || (multiple return types ex: (str || void))
+    Assign,
+    Plus,
+    Minus,
+    Multiply,
+    Divide,
+    Dot,
+    Comma,
+    Colon,
+    DoubleColon,
+    OrOperator,
     
-    LessThan,            // <
-    GreaterThan,         // >
-    LessEquals,          // <=
-    GreaterEquals,       // >=
-    Equals,              // ==
-    NotEquals,           // !=
+    LessThan,
+    GreaterThan,
+    LessEquals,
+    GreaterEquals,
+    Equals,
+    NotEquals,
 
-    LeftBrace,           // {
-    RightBrace,          // }
-    LeftParen,           // (
-    RightParen,          // )
-    LeftBracket,         // [
-    RightBracket,        // ]
+    LeftBrace,
+    RightBrace,
+    LeftParen,
+    RightParen,
+    LeftBracket,
+    RightBracket,
 
-    EOF                  // End of file
+    EOF
 }

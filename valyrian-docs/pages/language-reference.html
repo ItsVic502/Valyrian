@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Reference - Valyrian</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a>
+      <nav>
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Language</p><a class="active" href="language-reference.html">Language reference</a><a href="keyword-reference.html">Keyword reference</a><a href="standard-library.html">Standard library</a><a href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
+        <div class="nav-section"><p class="nav-title">Tools</p><a href="cli.html">Command-line interface</a></div>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="page-header compact"><p class="eyebrow">Language</p><h1>Language reference</h1><p class="lede">Types, literals, expressions, variables, and comments.</p></header>
+
+      <section>
+        <h2>Program structure</h2>
+        <p>Every entry point belongs to a class named <code>Program</code>. The <code>Main</code> method is the executable entry point.</p>
+        <pre><code><span class="keyword">class</span> Program {
+    <span class="keyword">def</span> <span class="type">void</span> Main() {
+        <span class="function">print</span>(<span class="string">"Hello"</span>)
+    }
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>Types</h2>
+        <table>
+          <thead>
+            <tr><th>Keyword</th><th>Alias</th><th>Purpose</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>intr</code></td><td><code>int</code></td><td>Integer</td><td><code>intr count = 10</code></td></tr>
+            <tr><td><code>flt</code></td><td>—</td><td>Floating-point number</td><td><code>flt ratio = 1.25</code></td></tr>
+            <tr><td><code>strg</code></td><td><code>str</code></td><td>String</td><td><code>strg name = "Ada"</code></td></tr>
+            <tr><td><code>bool</code></td><td>—</td><td>Boolean</td><td><code>bool enabled = true</code></td></tr>
+            <tr><td><code>list</code></td><td>—</td><td>Ordered collection</td><td><code>list numbers = [1, 2, 3]</code></td></tr>
+            <tr><td><code>tupl</code></td><td>—</td><td>Tuple-style array type</td><td><code>tupl pair = [1, "one"]</code></td></tr>
+            <tr><td><code>dict</code></td><td>—</td><td>Dictionary with string keys</td><td><code>dict data = JsonModule.parse(json)</code></td></tr>
+            <tr><td><code>void</code></td><td>—</td><td>Method with no return value</td><td><code>def void show()</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Variables and assignment</h2>
+        <p>Declare a variable inside a method with a type keyword and initialize it with <code>=</code>. Reassign it without repeating the type. Declarations and statements are written one after another without a trailing semicolon.</p>
+        <pre><code><span class="type">intr</span> score = <span class="number">10</span>
+score = score + <span class="number">5</span>
+
+<span class="type">strg</span> name = <span class="string">"Ada"</span>
+<span class="type">bool</span> active = <span class="keyword">true</span></code></pre>
+      </section>
+
+      <section>
+        <h2>Supported type notes</h2>
+        <p><code>int</code> and <code>intr</code> are aliases, as are <code>str</code> and <code>strg</code>. <code>tupl</code> is recognized by the lexer, but it is not currently mapped for compiled variable declarations; use <code>list</code> for runnable collection declarations.</p>
+      </section>
+
+      <section>
+        <h2>Methods and parameters</h2>
+        <p>Declare methods inside a class with <code>def</code>, followed by the return type, name, and comma-separated typed parameters. Use <code>return</code> to return a value. A method declared <code>void</code> may omit a return statement.</p>
+        <pre><code><span class="keyword">class</span> Calculator {
+    <span class="keyword">def</span> <span class="type">intr</span> add(<span class="type">intr</span> left, <span class="type">intr</span> right) {
+        <span class="keyword">return</span> left + right
+    }
+}
+
+<span class="keyword">class</span> Program {
+    <span class="keyword">def</span> <span class="type">void</span> Main() {
+        Calculator calc = Calculator()
+        <span class="type">intr</span> total = calc.add(<span class="number">2</span>, <span class="number">3</span>)
+        <span class="function">print</span>(total)
+    }
+}</code></pre>
+        <p>The entry point is <code>Main</code> inside a class named <code>Program</code>. Other classes can be declared in the same source file or imported from another file.</p>
+      </section>
+
+      <section>
+        <h2>Expressions and operators</h2>
+        <table>
+          <thead><tr><th>Category</th><th>Operators</th></tr></thead>
+          <tbody>
+            <tr><td>Arithmetic</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td></tr>
+            <tr><td>Comparison</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td></tr>
+            <tr><td>Assignment</td><td><code>=</code></td></tr>
+          </tbody>
+        </table>
+        <p>Multiplication and division bind more tightly than addition and subtraction; comparisons are evaluated after arithmetic. Parentheses group an expression. The parser supports the listed operators, but no <code>&amp;&amp;</code> or <code>||</code> boolean operators; <code>||</code> is used in method return type unions.</p>
+      </section>
+
+      <section>
+        <h2>Lists</h2>
+        <pre><code><span class="type">list</span> colors = [<span class="string">"red"</span>, <span class="string">"green"</span>, <span class="string">"blue"</span>]
+<span class="keyword">print</span>(colors)</code></pre>
+        <p>Square brackets create a list literal; separate items with commas. Iterate over its items with <code>foreach item in collection</code>. See <a href="control-flow.html">Control flow</a> for a complete loop example.</p>
+      </section>
+
+      <section>
+        <h2>Imports</h2>
+        <p>Place an <code>import</code> directive on its own line to include another source file. A quoted path names a file. A dotted name is a module path: each dot means “look in this folder,” and <code>.vy</code> is added automatically.</p>
+        <pre><code><span class="keyword">import</span> <span class="string">"helpers.vy"</span></code></pre>
+        <pre><code><span class="keyword">import</span> helpers
+<span class="keyword">import</span> tools.math</code></pre>
+        <p>These examples load <code>helpers.vy</code> and <code>tools\math.vy</code>, respectively. Paths start from the folder of the file containing the import. Imports can be nested, and the same file is loaded only once. See <a href="getting-started.html">Getting started</a> for a complete two-file program.</p>
+      </section>
+
+      <section>
+        <h2>Comments</h2>
+        <pre><code><span class="comment">// This comment continues to the end of the line</span>
+<span class="keyword">print</span>(<span class="string">"Code"</span>)</code></pre>
+      </section>
+
+      <footer class="page-footer"><a href="control-flow.html">Next: Control flow <span aria-hidden="true">→</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>

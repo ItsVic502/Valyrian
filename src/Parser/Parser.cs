@@ -100,7 +100,6 @@ public class Parser
             Consume(TokenType.Def, "Expected 'def' after override keyword");
         }
 
-        // Parse a return type (e.g. void, str, or a union such as str || void).
         string returnType = ParseReturnType();
 
         var nameToken = Consume(TokenType.Identifier, "Expected method name");
@@ -111,7 +110,6 @@ public class Parser
         {
             do
             {
-                // Supports '@this' or a type-name pair (e.g. int age).
                 string paramType = "";
                 string paramName = "";
 
@@ -123,7 +121,7 @@ public class Parser
                 }
                 else
                 {
-                    paramType = Current.Value; // A type or identifier.
+                    paramType = Current.Value;
                     _position++;
                     paramName = Consume(TokenType.Identifier, "Expected parameter name").Value;
                 }
@@ -158,7 +156,6 @@ public class Parser
 
     private string ParseReturnType()
     {
-        // Handle simple or union types (e.g. str || void).
         string typeStr = "";
         
         if (Current.Type == TokenType.TypeVoid || IsTypeToken(Current.Type) || Current.Type == TokenType.Identifier)
@@ -237,19 +234,14 @@ public class Parser
             ExpressionNode? expr = null;
             if (Current.Type != TokenType.RightBrace && Current.Type != TokenType.Identifier && Current.Type != TokenType.NumberLiteral && Current.Type != TokenType.StringLiteral)
             {
-                // The return value may be empty or an expression.
             }
-            // If the next token is not a closing token, parse a return expression.
             if (Current.Type != TokenType.RightBrace && Current.Type != TokenType.Class && Current.Type != TokenType.Def)
             {
-                // Check whether parsing can continue without consuming too far.
-                // Parse an expression unless the current token closes a block.
                 try { expr = ParseExpression(); } catch {}
             }
             return new ReturnNode { Expression = expr };
         }
 
-        // Type declaration (e.g. intr age = 25 or inst Dawg = Dawg(...)).
         if (IsTypeToken(Current.Type) || Current.Type == TokenType.InstKeyword || (Current.Type == TokenType.Identifier && Peek(1).Type == TokenType.Identifier))
         {
             string typeName = Current.Value;
@@ -267,14 +259,11 @@ public class Parser
             };
         }
 
-        // Simple assignment or method call used as a statement (e.g. Dawg.sound() or @age = age).
         if (Current.Type == TokenType.Identifier || Current.Type == TokenType.AtIdentifier)
         {
             string targetName = Current.Value;
             _position++;
 
-            // Handle a field assignment or member access (e.g. @age = ... or Dawg.@age = ...).
-            // Handle a basic target = expression assignment or method call.
             if (Current.Type == TokenType.Assign)
             {
                 _position++;
@@ -283,7 +272,6 @@ public class Parser
             }
             else if (Current.Type == TokenType.Dot || Current.Type == TokenType.LeftParen)
             {
-                // Backtrack and let ParseExpression handle the call.
                 _position--;
                 var expr = ParseExpression();
                 if (expr is MethodCallNode mc) return mc;
@@ -345,7 +333,6 @@ public class Parser
         return left;
     }
 
-    // Handle member access (e.g. Dawg.@age or object.method()) and instantiation (Dawg(17, "dog")).
     private ExpressionNode ParsePostfix()
     {
         var expr = ParsePrimary();
@@ -354,13 +341,12 @@ public class Parser
         {
             if (Current.Type == TokenType.Dot)
             {
-                _position++; // Consume '.'.
+                _position++;
                 var memberToken = Consume(TokenType.Identifier, "Expected identifier after '.'");
                 
-                // Check whether this is a method call (followed by '(').
                 if (Current.Type == TokenType.LeftParen)
                 {
-                    _position++; // Consume '('.
+                    _position++;
                     var args = new List<ExpressionNode>();
                     if (Current.Type != TokenType.RightParen)
                     {
@@ -382,14 +368,11 @@ public class Parser
                 }
                 else
                 {
-                    // This is a field or member access (e.g. Dawg.@age or object.member).
-                    // Represent it as a BinaryExpression with "." or as a dedicated node.
                     expr = new BinaryExpressionNode { Left = expr, Operator = ".", Right = new IdentifierNode { Name = memberToken.Value } };
                 }
             }
             else if (Current.Type == TokenType.LeftParen && expr is IdentifierNode idNode)
             {
-                // Class instantiation or function call (e.g. Dawg(17, "dog")).
                 _position++;
                 var args = new List<ExpressionNode>();
                 if (Current.Type != TokenType.RightParen)

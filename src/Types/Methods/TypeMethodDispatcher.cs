@@ -11,7 +11,6 @@ public static class TypeMethodDispatcher
         if (target == null)
             throw new NullReferenceException("Cannot call a method on a null/void reference.");
 
-        // Redirection selon le type concret de l'objet
         return target switch
         {
             StringType strInst => StringMethods.TryExecuteMethod(strInst, methodName, args, out result),

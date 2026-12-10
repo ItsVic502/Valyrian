@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Type Keywords - Valyrian</title><link rel="stylesheet" href="../css/style.css"></head>
+<body><div class="docs-layout">
+  <aside class="sidebar"><a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a><nav><div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div><div class="nav-section"><p class="nav-title">Keywords</p><a href="keyword-reference.html">Keyword reference</a><a href="declaration-keywords.html">Declarations</a><a class="active" href="type-keywords.html">Types</a><a href="control-keywords.html">Control flow</a><a href="literal-keywords.html">Literals and fields</a></div></nav></aside>
+  <main class="content">
+    <header class="page-header compact"><p class="eyebrow">Keyword category</p><h1>Type keywords</h1><p class="lede">Short keywords describe variables and method return values.</p></header>
+    <section><h2>Scalar types</h2><table><thead><tr><th>Keyword</th><th>Alternate</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td><code>intr</code></td><td><code>int</code></td><td>Integer</td><td><code>intr count = 10</code></td></tr><tr><td><code>flt</code></td><td>—</td><td>Floating-point number</td><td><code>flt ratio = 1.25</code></td></tr><tr><td><code>strg</code></td><td><code>str</code></td><td>String</td><td><code>strg name = "Ada"</code></td></tr><tr><td><code>bool</code></td><td>—</td><td>Boolean</td><td><code>bool ready = true</code></td></tr><tr><td><code>void</code></td><td>—</td><td>No return value</td><td><code>def void run()</code></td></tr></tbody></table></section>
+    <section><h2>Collection types</h2><table><thead><tr><th>Keyword</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td><code>list</code></td><td>Ordered collection</td><td><code>list values = [1, 2, 3]</code></td></tr><tr><td><code>tupl</code></td><td>Tuple-style collection token; not yet mapped for variable declarations</td><td><code>tupl pair = [1, "one"]</code></td></tr><tr><td><code>dict</code></td><td>Dictionary/object value</td><td><code>dict data = JsonModule.parse(json)</code></td></tr></tbody></table><p><code>tupl</code> is recognized by the lexer, but compiled variable declarations do not currently support it. Use <code>list</code> for collections in runnable programs.</p></section>
+    <section><h2>Union return types</h2><p>Separate possible return types with <code>||</code>.</p><pre><code><span class="keyword">def</span> str <span class="keyword">||</span> <span class="type">void</span> findName() {
+    <span class="keyword">return</span> <span class="string">"Ada"</span>
+}</code></pre></section>
+    <footer class="page-footer"><a href="control-keywords.html">Next: Control keywords <span aria-hidden="true">→</span></a></footer>
+  </main>
+</div></body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install Valyrian language support in Visual Studio Code from a VSIX package.">
+  <title>Install the VS Code Extension - Valyrian</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a>
+      <nav aria-label="Documentation navigation">
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Language</p><a href="language-reference.html">Language reference</a><a href="keyword-reference.html">Keyword reference</a><a href="standard-library.html">Standard library</a><a href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
+        <div class="nav-section"><p class="nav-title">Tools</p><a href="cli.html">Command-line interface</a><a class="active" href="extension-install.html">VS Code extension</a></div>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="page-header compact">
+        <p class="eyebrow">Editor tools</p>
+        <h1>Install the VS Code extension</h1>
+        <p class="lede">Add Valyrian file recognition, syntax coloring, and code completions to Visual Studio Code.</p>
+      </header>
+
+      <section>
+        <h2>Before you begin</h2>
+        <p>Use Visual Studio Code 1.74.0 or later. This extension is installed from a <code>.vsix</code> package; this guide does not assume a Marketplace listing exists.</p>
+        <p>The extension only adds editor features. It does not install .NET or the Valyrian interpreter. To run programs, install the .NET 10 SDK and follow the <a href="getting-started.html">getting-started guide</a>.</p>
+      </section>
+
+      <section>
+        <h2>1. Create a VSIX package</h2>
+        <p>Install Node.js/npm, then install the VS Code Extension Manager (VSCE) and package the extension from the repository root:</p>
+        <pre><code>npm install --global @vscode/vsce
+cd .\valyrian-vscode
+vsce package</code></pre>
+        <p>The command creates <code>valyrian-lang-1.0.0.vsix</code> in <code>valyrian-vscode</code>. If VSCE reports missing metadata or dependencies, check that you are in the extension directory and that its manifest and icon files are present.</p>
+      </section>
+
+      <section>
+        <h2>2. Install the package</h2>
+        <h3>From the command line</h3>
+        <p>From the repository root, run:</p>
+        <pre><code>code --install-extension .\valyrian-vscode\valyrian-lang-1.0.0.vsix</code></pre>
+        <p>If <code>code</code> is not recognized, use the VS Code interface or add the command-line launcher to your system <code>PATH</code>.</p>
+
+        <h3>From Visual Studio Code</h3>
+        <ol>
+          <li>Open the Extensions view with <code>Ctrl+Shift+X</code>.</li>
+          <li>Open the <strong>...</strong> menu in the Extensions view.</li>
+          <li>Select <strong>Install from VSIX...</strong>.</li>
+          <li>Choose <code>valyrian-vscode\valyrian-lang-1.0.0.vsix</code>.</li>
+          <li>Reload the window if Visual Studio Code asks you to.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. Check that it is active</h2>
+        <p>Open a file with the <code>.vy</code> extension. The language indicator at the lower-right of the window should read <strong>Valyrian</strong>. If it does not, click the indicator and select Valyrian from the language list.</p>
+        <p>Type <code>class</code> or <code>foreach</code> to see a snippet completion. Use <code>Ctrl+Space</code> to open suggestions manually.</p>
+      </section>
+
+      <section>
+        <h2>What the extension includes</h2>
+        <ul>
+          <li>Automatic language selection for <code>.vy</code> files.</li>
+          <li>Syntax highlighting for keywords, types, boolean literals, strings, numbers, comments, operators, and <code>@</code>-prefixed fields.</li>
+          <li>Keyword and template completions for common declarations and statements.</li>
+          <li>Line and block comment commands, bracket matching, and automatic closing pairs.</li>
+        </ul>
+        <p>The extension does not provide compiler diagnostics, debugging, or a run command. Use the <a href="cli.html">command-line guide</a> to execute programs.</p>
+      </section>
+
+      <section>
+        <h2>Update or uninstall</h2>
+        <p>To update, package the newer extension version and install its VSIX using the same steps. To uninstall, find <strong>Valyrian Language</strong> in the Extensions view, open its gear menu, and choose <strong>Uninstall</strong>.</p>
+      </section>
+
+      <section>
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>The file is plain text:</strong> confirm the file ends in <code>.vy</code>, then select Valyrian using the language indicator.</li>
+          <li><strong>Suggestions are not shown:</strong> press <code>Ctrl+Space</code> and check that editor suggestions are enabled in your VS Code settings.</li>
+          <li><strong>VSIX installation says it is incompatible:</strong> update Visual Studio Code to 1.74.0 or later.</li>
+          <li><strong>The source does not run:</strong> editor support does not include the interpreter. Install the .NET 10 SDK and use <code>dotnet run</code> as described in <a href="getting-started.html">Getting started</a>.</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer"><a href="cli.html">Next: Command-line interface <span aria-hidden="true">→</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>
