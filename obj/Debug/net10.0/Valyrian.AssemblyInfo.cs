@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("valyrian")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.2.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.2.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.2.0+e35dedf2c20fc33dd5ac33d7d4cb055d3105af14")]
 [assembly: System.Reflection.AssemblyProductAttribute("valyrian")]
 [assembly: System.Reflection.AssemblyTitleAttribute("valyrian")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.2.0.0")]

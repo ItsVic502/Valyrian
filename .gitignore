@@ -3,20 +3,26 @@ bin/
 obj/
 [Oo]ut/
 
-# Published and packaged applications
-publish/
-nupkg/
+# Generated publish and package output
+/publish/
+/nupkg/
 *.nupkg
 *.snupkg
 
-# VS Code extension packages
+# Generated release builds (keep build configuration and installer scripts)
+/builds/classic/
+/builds/portable/
+/builds/output/
+
+# VS Code extension output
 *.vsix
-.vscode/
 .vscode-test/
+node_modules/
 
 # IDE and editor files
 .vs/
 .idea/
+.vscode/
 *.user
 *.suo
 *.sln.docstates
@@ -34,7 +40,8 @@ coverage/
 # Local environment and temporary files
 .env
 .env.*
-temp/
 *.tmp
+*.temp
 
 dev/
+temp/
