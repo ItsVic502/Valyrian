@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standard Library - Valyrian</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="docs.html"><img src="icon.png" alt=""><span>Valyrian</span></a>
+      <nav>
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Language</p><a href="language-reference.html">Language reference</a><a class="active" href="standard-library.html">Standard library</a><a href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
+        <div class="nav-section"><p class="nav-title">Tools</p><a href="cli.html">Command-line interface</a></div>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="page-header compact">
+        <p class="eyebrow">Language</p>
+        <h1>Standard library</h1>
+        <p class="lede">Built-in modules for math, random values, JSON, SQLite, and desktop windows.</p>
+      </header>
+
+      <section>
+        <h2>Using a module</h2>
+        <p>Standard-library modules are available to every Valyrian program. Call their methods by module name; you do not need an <code>import</code> statement. The <code>import</code> statement is for other <code>.vy</code> source files.</p>
+        <pre><code>class Program {
+    def void Main() {
+        flt root = MathModule.sqrt(81)
+        print(root)
+    }
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>MathModule</h2>
+        <table>
+          <thead><tr><th>Member</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>MathModule.sqrt(value)</code></td><td>Square root.</td></tr>
+            <tr><td><code>MathModule.pow(value, exponent)</code></td><td>Raise a value to a power.</td></tr>
+            <tr><td><code>MathModule.abs(value)</code></td><td>Absolute value.</td></tr>
+            <tr><td><code>MathModule.floor(value)</code></td><td>Round down to the nearest integer value.</td></tr>
+            <tr><td><code>MathModule.ceil(value)</code></td><td>Round up to the nearest integer value.</td></tr>
+            <tr><td><code>MathModule.PI</code></td><td>The value of pi.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>RandomModule</h2>
+        <table>
+          <thead><tr><th>Member</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>RandomModule.intRange(min, max)</code></td><td>Return an integer from <code>min</code> inclusive to <code>max</code> exclusive.</td></tr>
+            <tr><td><code>RandomModule.flt()</code></td><td>Return a floating-point value in the range [0, 1).</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>JsonModule</h2>
+        <table>
+          <thead><tr><th>Member</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>JsonModule.stringify(value)</code></td><td>Serialize a value to a JSON string.</td></tr>
+            <tr><td><code>JsonModule.parse(json)</code></td><td>Parse a JSON object into a dictionary. Returns null when the JSON value is null.</td></tr>
+          </tbody>
+        </table>
+        <pre><code>strg json = JsonModule.stringify("hello")
+print(json)</code></pre>
+      </section>
+
+      <section>
+        <h2>SqlModule</h2>
+        <p><code>SqlModule.execute(connectionString, query)</code> opens a SQLite connection and executes a statement that does not return rows, such as a <code>CREATE TABLE</code>, <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code> statement. The connection is closed after each call.</p>
+        <pre><code>SqlModule.execute("Data Source=app.db", "CREATE TABLE notes (text TEXT)")</code></pre>
+      </section>
+
+      <section>
+        <h2>UIModule</h2>
+        <p><code>UIModule.startWindow(title, width, height)</code> opens a desktop window with the specified title and dimensions. The call runs the desktop application until its window is closed.</p>
+        <pre><code>UIModule.startWindow("Valyrian app", 800, 600)</code></pre>
+      </section>
+
+      <footer class="page-footer"><a href="language-reference.html">Language reference <span aria-hidden="true">→</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>
