@@ -1,2 +1,0 @@
-C:\Users\Victor\Documents\GitHub\Valyrian\publish\win-x64\Valyrian.pdb
-C:\Users\Victor\Documents\GitHub\Valyrian\publish\win-x64\Valyrian.exe
