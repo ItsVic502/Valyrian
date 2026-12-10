@@ -45,3 +45,7 @@ coverage/
 
 dev/
 temp/
+
+bin/
+obj/
+builds/
