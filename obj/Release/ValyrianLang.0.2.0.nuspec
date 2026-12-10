@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>ValyrianLang</id>
+    <version>0.2.0</version>
+    <authors>Valyrian</authors>
+    <readme>README.md</readme>
+    <description>Portable interpreter for the Valyrian (.vy) programming language.</description>
+    <packageTypes>
+      <packageType name="DotnetTool" />
+    </packageTypes>
+    <repository type="git" />
+  </metadata>
+  <files>
+    <file src="C:\Users\Victor\Documents\GitHub\Valyrian\obj\Release\net8.0\DotnetToolSettings.xml" target="tools\net8.0\any\DotnetToolSettings.xml" />
+    <file src="C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.deps.json" target="tools\net8.0\any\Valyrian.deps.json" />
+    <file src="C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.dll" target="tools\net8.0\any\Valyrian.dll" />
+    <file src="C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.pdb" target="tools\net8.0\any\Valyrian.pdb" />
+    <file src="C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.runtimeconfig.json" target="tools\net8.0\any\Valyrian.runtimeconfig.json" />
+    <file src="C:\Users\Victor\Documents\GitHub\Valyrian\README.md" target="\README.md" />
+  </files>
+</package>

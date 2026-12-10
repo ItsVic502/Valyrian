@@ -1,0 +1,16 @@
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Debug\net8.0\Valyrian.exe
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Debug\net8.0\Valyrian.deps.json
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Debug\net8.0\Valyrian.runtimeconfig.json
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Debug\net8.0\Valyrian.runtimeconfig.dev.json
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Debug\net8.0\Valyrian.dll
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Debug\net8.0\Valyrian.pdb
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\Valyrian.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\Valyrian.AssemblyInfoInputs.cache
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\Valyrian.AssemblyInfo.cs
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\Valyrian.csproj.CoreCompileInputs.cache
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\Valyrian.dll
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\refint\Valyrian.dll
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\Valyrian.pdb
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\Valyrian.genruntimeconfig.cache
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\ref\Valyrian.dll
+C:\Users\Victor\Documents\GitHub\Valyrian\obj\Debug\net8.0\Valyrian.csproj.Up2Date

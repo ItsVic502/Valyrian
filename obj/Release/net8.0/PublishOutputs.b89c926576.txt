@@ -1,0 +1,5 @@
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.exe
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.dll
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.deps.json
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.runtimeconfig.json
+C:\Users\Victor\Documents\GitHub\Valyrian\bin\Release\net8.0\publish\Valyrian.pdb

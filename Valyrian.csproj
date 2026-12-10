@@ -2,23 +2,26 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <InvariantGlobalization>true</InvariantGlobalization>
+    <LangVersion>preview</LangVersion>
 
-    <Version>0.1.0</Version>
-    <PackageId>ValyrianLang</PackageId>
-    <Authors>Valyrian</Authors>
-    <Description>Portable interpreter for the Valyrian (.vy) programming language.</Description>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackAsTool>true</PackAsTool>
-    <ToolCommandName>valyrian</ToolCommandName>
-    <PackageOutputPath>./nupkg</PackageOutputPath>
+    <AssemblyName>valyrian</AssemblyName>
+    <Version>0.2.0</Version>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="README.md" Pack="true" PackagePath="\" />
+    <Compile Remove="**/obj/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.12.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
   </ItemGroup>
 
 </Project>

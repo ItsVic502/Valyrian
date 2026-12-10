@@ -2,17 +2,16 @@
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "Valyrian",
   "scopeName": "source.vy",
-  "fileTypes": [
-    "vy"
-  ],
+  "fileTypes": ["vy"],
   "patterns": [
     { "include": "#comments" },
+    { "include": "#strings" },
     { "include": "#keywords" },
     { "include": "#types" },
-    { "include": "#operators" },
-    { "include": "#strings" },
-    { "include": "#numbers" },
     { "include": "#constants" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#fields" },
     { "include": "#functions" }
   ],
   "repository": {
@@ -21,6 +20,22 @@
         {
           "name": "comment.line.double-slash.vy",
           "match": "//.*$"
+        },
+        {
+          "name": "comment.block.vy",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.vy",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.vy",
+          "match": "\\\\."
         }
       ]
     },
@@ -28,15 +43,7 @@
       "patterns": [
         {
           "name": "keyword.control.vy",
-          "match": "\\b(Main|alonga|for|in|if|else|try|catch|goto|print)\\b"
-        }
-      ]
-    },
-    "operators": {
-      "patterns": [
-        {
-          "name": "keyword.operator.vy",
-          "match": "(==|!=|<=|>=|<|>|\\+|-|\\*|/|=)"
+          "match": "\\b(class|def|override|try|catch|goto|if|else|for|foreach|in|alonga|return|inst|import)\\b"
         }
       ]
     },
@@ -44,30 +51,7 @@
       "patterns": [
         {
           "name": "storage.type.vy",
-          "match": "\\b(intr|flt|strg|bool|list|dict|tupl)\\b"
-        }
-      ]
-    },
-    "strings": {
-      "patterns": [
-        {
-          "name": "string.quoted.double.vy",
-          "begin": "\"",
-          "end": "\"",
-          "patterns": [
-            {
-              "name": "constant.character.escape.vy",
-              "match": "\\\\."
-            }
-          ]
-        }
-      ]
-    },
-    "numbers": {
-      "patterns": [
-        {
-          "name": "constant.numeric.vy",
-          "match": "\\b\\d+(\\.\\d+)?\\b"
+          "match": "\\b(str|strg|int|intr|flt|bool|list|dict|tupl|void)\\b"
         }
       ]
     },
@@ -76,6 +60,30 @@
         {
           "name": "constant.language.boolean.vy",
           "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.vy",
+          "match": "\\b\\d+(\\.\\d*)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.vy",
+          "match": "(::|\\|\\||==|!=|<=|>=|[=+*/<>-])"
+        }
+      ]
+    },
+    "fields": {
+      "patterns": [
+        {
+          "name": "variable.other.member.vy",
+          "match": "@[A-Za-z_][A-Za-z0-9_]*"
         }
       ]
     },

@@ -1,8 +1,8 @@
 {
   "name": "valyrian-lang",
   "displayName": "Valyrian Language",
-  "description": "Official syntax support for the Valyrian (.vy) programming language",
-  "version": "0.1.0",
+  "description": "Syntax highlighting and completion support for the Valyrian language",
+  "version": "1.0.0",
   "publisher": "ItsVic502",
   "license": "MIT",
   "repository": {
@@ -15,13 +15,22 @@
   "categories": [
     "Programming Languages"
   ],
-  "icon": "icon.png",
+  "icon": "icons/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:valyrian"
+  ],
   "contributes": {
     "languages": [
       {
         "id": "valyrian",
-        "aliases": ["Valyrian", "valyrian"],
-        "extensions": [".vy"],
+        "aliases": [
+          "Valyrian",
+          "valyrian"
+        ],
+        "extensions": [
+          ".vy"
+        ],
         "configuration": "./language-configuration.json",
         "icon": {
           "light": "./icons/icon.png",

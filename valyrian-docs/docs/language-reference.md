@@ -18,7 +18,7 @@ Main() {
 | `bool` | Boolean |
 | `list` | Ordered list |
 | `tupl` | Tuple-style array |
-| `dict` | Reserved |
+| `dict` | Dictionary with string keys and object values |
 
 ## Operators
 
