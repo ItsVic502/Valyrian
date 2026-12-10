@@ -1,0 +1,40 @@
+# .NET build output
+bin/
+obj/
+[Oo]ut/
+
+# Published and packaged applications
+publish/
+nupkg/
+*.nupkg
+*.snupkg
+
+# VS Code extension packages
+*.vsix
+.vscode/
+.vscode-test/
+
+# IDE and editor files
+.vs/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Test and coverage output
+TestResults/
+coverage/
+*.trx
+*.coverage
+
+# Local environment and temporary files
+.env
+.env.*
+temp/
+*.tmp
+
+dev/
