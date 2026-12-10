@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="valyrian-docs/assets/images/icon.png" alt="Valyrian logo" width="144">
+  <img src="docs/assets/images/icon.png" alt="Valyrian logo" width="144">
   <h1>Valyrian</h1>
   <p><strong>A small language. A direct route from source to execution.</strong></p>
   <p>
@@ -12,6 +12,8 @@
     <a href="https://github.com/ItsVic502/Valyrian/tree/main/examples">Browse examples</a>
     &nbsp;·&nbsp;
     <a href="ISSUES.md">Report a bug or request a feature</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.patreon.com/cw/ItsVic502">Support on Patreon</a>
   </p>
   <p>
     <a href="https://dotnet.microsoft.com/">
@@ -59,4 +61,5 @@ Find the outputs in `builds\classic\win-x64` and `builds\portable\win-x64`.
 | Visual Studio Code support | [Extension source](valyrian-vscode/) |
 | Issue reports and project scope | [How to open an issue](ISSUES.md) |
 | Examples | [Example programs](examples/) |
+| Support the project | [Patreon](https://www.patreon.com/cw/ItsVic502) |
 | License | [MIT License](LICENSE.txt) |
