@@ -1,8 +1,8 @@
-; Inno Setup script for Valyrian Language 1.0.0
+; Inno Setup script for Valyrian Language 0.2.0
 ; Requires Inno Setup on the build machine (https://jrsoftware.org/isdl.php).
 
 #define AppName "Valyrian Language"
-#define AppVersion "1.0.0"
+#define AppVersion "0.2.0"
 #define AppPublisher "Valyrian Team"
 #define AppURL "https://github.com/ItsVic502/Valyrian"
 #define AppExeName "valyrian.exe"
@@ -22,7 +22,7 @@ DisableProgramGroupPage=yes
 ; Administrator privileges are required to update the system PATH.
 PrivilegesRequired=admin
 OutputDir=output
-OutputBaseFilename=Valyrian-v1.0.0-Setup
+OutputBaseFilename=Valyrian-v0.2.0-Setup
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern

@@ -2,6 +2,8 @@ namespace Valyrian.Lexer;
 
 public enum TokenType
 {
+    AndOperator,
+    NotOperator,
     Class,
     Def,
     Override,

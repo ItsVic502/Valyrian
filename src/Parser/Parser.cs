@@ -187,6 +187,40 @@ public class Parser
 
     private StatementNode ParseStatement()
     {
+        if (Current.Type == TokenType.If)
+        {
+            _position++;
+            Consume(TokenType.LeftParen, "Expected '(' after if");
+            var cond = ParseExpression();
+            Consume(TokenType.RightParen, "Expected ')' after if condition");
+            var then = ParseBlock();
+            var otherwise = new List<StatementNode>();
+            if (Match(TokenType.Else) != null)
+            {
+                if (Current.Type == TokenType.If) otherwise.Add(ParseStatement());
+                else otherwise = ParseBlock();
+            }
+            return new IfStatementNode { Condition = cond, Then = then, Else = otherwise };
+        }
+
+        if (Current.Type == TokenType.Try)
+        {
+            _position++;
+            var body = ParseBlock();
+            Consume(TokenType.Catch, "Expected 'catch' after try block");
+            Consume(TokenType.LeftParen, "Expected '(' after catch");
+            var name = Consume(TokenType.Identifier, "Expected error variable name").Value;
+            Consume(TokenType.RightParen, "Expected ')' after error variable");
+            return new TryNode { Body = body, ErrorName = name, Handler = ParseBlock() };
+        }
+
+        if (Current.Type == TokenType.Identifier && Current.Value is "break" or "continue")
+        {
+            var keyword = Current.Value;
+            _position++;
+            return new JumpNode { Keyword = keyword };
+        }
+
         if (Current.Type == TokenType.Alonga)
         {
             _position++;
@@ -207,6 +241,12 @@ public class Parser
         if (Current.Type == TokenType.Foreach)
         {
             _position++;
+            string elementType = "var";
+            if (Peek(1).Type == TokenType.Identifier)
+            {
+                elementType = Current.Value;
+                _position++;
+            }
             var varName = Consume(TokenType.Identifier, "Expected variable name in foreach").Value;
             Consume(TokenType.In, "Expected 'in' keyword in foreach");
             var col = ParseExpression();
@@ -218,7 +258,7 @@ public class Parser
                 body.Add(ParseStatement());
             }
             Consume(TokenType.RightBrace, "Expected '}' to close foreach body");
-            return new ForeachNode { VariableName = varName, Collection = col, Body = body };
+            return new ForeachNode { TypeName = elementType, VariableName = varName, Collection = col, Body = body };
         }
 
         if (Current.Type == TokenType.Goto)
@@ -275,6 +315,8 @@ public class Parser
                 _position--;
                 var expr = ParseExpression();
                 if (expr is MethodCallNode mc) return mc;
+                if (expr is InstantiationNode call)
+                    return new MethodCallNode { MethodName = call.ClassName, Arguments = call.Arguments };
             }
         }
 
@@ -283,9 +325,48 @@ public class Parser
 
     private string pidErrorMessage() => $"Syntax error at line {Current.Line}, col {Current.Column}: Unexpected token '{Current.Value}'";
 
+    private List<StatementNode> ParseBlock()
+    {
+        Consume(TokenType.LeftBrace, "Expected '{'");
+        var body = new List<StatementNode>();
+        while (Current.Type != TokenType.RightBrace && Current.Type != TokenType.EOF)
+        {
+            body.Add(ParseStatement());
+        }
+        Consume(TokenType.RightBrace, "Expected '}'");
+        return body;
+    }
+
     private ExpressionNode ParseExpression()
     {
-        return ParseComparison();
+        return ParseOr();
+    }
+
+    private ExpressionNode ParseOr()
+    {
+        var left = ParseAnd();
+        while (Match(TokenType.OrOperator) != null)
+            left = new BinaryExpressionNode { Left = left, Operator = "||", Right = ParseAnd() };
+        return left;
+    }
+
+    private ExpressionNode ParseAnd()
+    {
+        var left = ParseComparison();
+        while (Match(TokenType.AndOperator) != null)
+            left = new BinaryExpressionNode { Left = left, Operator = "&&", Right = ParseComparison() };
+        return left;
+    }
+
+    private ExpressionNode ParseUnary()
+    {
+        if (Current.Type is TokenType.NotOperator or TokenType.Minus)
+        {
+            var op = Current.Value;
+            _position++;
+            return new UnaryNode { Operator = op, Operand = ParseUnary() };
+        }
+        return ParsePostfix();
     }
 
     private ExpressionNode ParseComparison()
@@ -320,13 +401,13 @@ public class Parser
 
     private ExpressionNode ParseMultiplicative()
     {
-        var left = ParsePostfix();
+        var left = ParseUnary();
 
         while (Current.Type is TokenType.Multiply or TokenType.Divide)
         {
             var op = Current;
             _position++;
-            var right = ParsePostfix();
+            var right = ParseUnary();
             left = new BinaryExpressionNode { Left = left, Operator = op.Value, Right = right };
         }
 
@@ -370,6 +451,13 @@ public class Parser
                 {
                     expr = new BinaryExpressionNode { Left = expr, Operator = ".", Right = new IdentifierNode { Name = memberToken.Value } };
                 }
+            }
+            else if (Current.Type == TokenType.LeftBracket)
+            {
+                _position++;
+                var index = ParseExpression();
+                Consume(TokenType.RightBracket, "Expected ']' after index");
+                expr = new IndexNode { Target = expr, Index = index };
             }
             else if (Current.Type == TokenType.LeftParen && expr is IdentifierNode idNode)
             {

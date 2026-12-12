@@ -105,6 +105,13 @@ public class Lexer
                 tokens.Add(new Token(TokenType.OrOperator, "||", _line, startCol));
                 continue;
             }
+            if (_current == '&' && Peek() == '&')
+            {
+                int startCol = _column;
+                Advance(); Advance();
+                tokens.Add(new Token(TokenType.AndOperator, "&&", _line, startCol));
+                continue;
+            }
             if (_current == '=' && Peek() == '=')
             {
                 int startCol = _column;
@@ -144,6 +151,7 @@ public class Lexer
                 ']' => (TokenType.RightBracket, 1),
                 ',' => (TokenType.Comma, 1),
                 '.' => (TokenType.Dot, 1),
+                '!' => (TokenType.NotOperator, 1),
                 ':' => (TokenType.Colon, 1),
                 '=' => (TokenType.Assign, 1),
                 '+' => (TokenType.Plus, 1),
@@ -242,6 +250,7 @@ public class Lexer
 
         while (_current != null && _current != '"')
         {
+            if (_current == '\\' && Peek() != null) Advance();
             Advance();
         }
 

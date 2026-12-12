@@ -13,6 +13,7 @@ namespace Valyrian.Codegen;
 public class CodeGenerator
 {
     private readonly ProgramNode _ast;
+    private HashSet<string> _methods = new();
 
     public CodeGenerator(ProgramNode ast)
     {
@@ -80,6 +81,9 @@ public class CodeGenerator
         var sb = new StringBuilder();
         sb.AppendLine("using System;");
         sb.AppendLine("using System.Collections.Generic;");
+        sb.AppendLine("using System.Globalization;");
+        sb.AppendLine("using System.IO;");
+        sb.AppendLine("using System.Linq;");
         sb.AppendLine("using Valyrian.StdLib;");
         sb.AppendLine();
 
@@ -94,6 +98,7 @@ public class CodeGenerator
 
     private void GenerateClass(StringBuilder sb, ClassNode classNode)
     {
+        _methods = classNode.Methods.Select(m => m.Name).ToHashSet();
         sb.AppendLine($"public class {classNode.Name} {{");
 
         if (classNode.Name != "Program")
@@ -183,6 +188,29 @@ public class CodeGenerator
             AppendMethodCall(sb, methodCall);
             sb.AppendLine(";");
         }
+        else if (statement is JumpNode jump)
+        {
+            sb.AppendLine($"{indent}{jump.Keyword};");
+        }
+        else if (statement is IfStatementNode ifs)
+        {
+            sb.Append($"{indent}if (");
+            AppendExpression(sb, ifs.Condition);
+            sb.AppendLine(") {");
+            foreach (var sub in ifs.Then) GenerateStatement(sb, sub, indent + "    ");
+            sb.AppendLine($"{indent}}} else {{");
+            foreach (var sub in ifs.Else) GenerateStatement(sb, sub, indent + "    ");
+            sb.AppendLine($"{indent}}}");
+        }
+        else if (statement is TryNode tn)
+        {
+            sb.AppendLine($"{indent}try {{");
+            foreach (var sub in tn.Body) GenerateStatement(sb, sub, indent + "    ");
+            sb.AppendLine($"{indent}}} catch (Exception __ex) {{");
+            sb.AppendLine($"{indent}    string {tn.ErrorName} = __ex.Message;");
+            foreach (var sub in tn.Handler) GenerateStatement(sb, sub, indent + "    ");
+            sb.AppendLine($"{indent}}}");
+        }
         else if (statement is AlongaNode alonga)
         {
             sb.Append($"{indent}while (");
@@ -194,7 +222,7 @@ public class CodeGenerator
         }
         else if (statement is ForeachNode fe)
         {
-            sb.Append($"{indent}foreach (var {fe.VariableName} in ");
+            sb.Append($"{indent}foreach ({MapTypeName(fe.TypeName)} {fe.VariableName} in ");
             AppendExpression(sb, fe.Collection);
             sb.AppendLine(") {");
             foreach (var sub in fe.Body)
@@ -223,7 +251,8 @@ public class CodeGenerator
         {
             if (lit.Value is string sVal)
             {
-                sb.Append('"').Append(sVal.Replace("\"", "\\\"")).Append('"');
+                // the lexer keeps escapes as written, so C# interprets them
+                sb.Append('"').Append(sVal).Append('"');
             }
             else if (lit.Value is bool bVal)
             {
@@ -249,7 +278,6 @@ public class CodeGenerator
         {
             if (bin.Operator == ".")
             {
-                sb.Append("(");
                 AppendExpression(sb, bin.Left);
                 if (bin.Right is IdentifierNode rid && rid.Name.StartsWith("@"))
                 {
@@ -260,7 +288,6 @@ public class CodeGenerator
                     sb.Append(".");
                     AppendExpression(sb, bin.Right);
                 }
-                sb.Append(")");
             }
             else
             {
@@ -273,7 +300,22 @@ public class CodeGenerator
         }
         else if (expr is InstantiationNode inst)
         {
-            sb.Append($"new {inst.ClassName}()");
+            if (!_methods.Contains(inst.ClassName)) sb.Append("new ");
+            sb.Append(inst.ClassName);
+            AppendArguments(sb, inst.Arguments);
+        }
+        else if (expr is IndexNode ix)
+        {
+            AppendExpression(sb, ix.Target);
+            sb.Append('[');
+            AppendExpression(sb, ix.Index);
+            sb.Append(']');
+        }
+        else if (expr is UnaryNode un)
+        {
+            sb.Append('(').Append(un.Operator);
+            AppendExpression(sb, un.Operand);
+            sb.Append(')');
         }
         else if (expr is MethodCallNode mc)
         {
@@ -296,22 +338,30 @@ public class CodeGenerator
         if (mc.Target != null)
         {
             AppendExpression(sb, mc.Target);
-            sb.Append($".{mc.MethodName}(");
+            sb.Append($".{mc.MethodName}");
         }
         else
         {
             if (mc.MethodName == "print")
-                sb.Append("Console.WriteLine(");
+                sb.Append("Console.WriteLine");
             else
-                sb.Append($"{mc.MethodName}(");
+                sb.Append(mc.MethodName);
         }
 
-        for (int i = 0; i < mc.Arguments.Count; i++)
+        AppendArguments(sb, mc.Arguments);
+    }
+
+    private void AppendArguments(StringBuilder sb, IEnumerable<ExpressionNode> arguments)
+    {
+        sb.Append('(');
+        bool first = true;
+        foreach (var argument in arguments)
         {
-            AppendExpression(sb, mc.Arguments[i]);
-            if (i < mc.Arguments.Count - 1) sb.Append(", ");
+            if (!first) sb.Append(", ");
+            AppendExpression(sb, argument);
+            first = false;
         }
-        sb.Append(")");
+        sb.Append(')');
     }
 
     private string MapTypeName(string valyrianType)

@@ -34,9 +34,9 @@ Comparison: `==`, `!=`, `<`, `<=`, `>`, `>=` (comparisons are evaluated after ar
 
 Assignment: `=`
 
-Use parentheses to group expressions. `||` is used for union return types; it
-is not a boolean OR operator. Boolean `&&` and `||` expressions are not
-implemented.
+Use parentheses to group expressions. `&&` and `||` combine boolean
+expressions. `!` negates a boolean, and `||` is also used for union return
+types.
 
 ## Methods
 

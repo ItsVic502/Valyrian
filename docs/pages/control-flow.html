@@ -14,7 +14,21 @@
     <main class="content">
       <header class="page-header compact"><p class="eyebrow">Language</p><h1>Control flow</h1><p class="lede">Repeat work, iterate over collections, and return or jump from methods.</p></header>
 
-      <section><h2>Supported control flow</h2><p><code>alonga</code>, <code>foreach</code>, <code>goto</code>, and <code>return</code> are currently implemented. The lexer recognizes <code>if</code>, <code>else</code>, <code>for</code>, <code>try</code>, and <code>catch</code>, but the parser does not yet execute them.</p></section>
+      <section><h2>Supported control flow</h2><p><code>if</code>, <code>else</code>, <code>alonga</code>, <code>foreach</code>, <code>try</code>/<code>catch</code>, <code>break</code>, <code>continue</code>, <code>goto</code>, and <code>return</code> are implemented. <code>for</code> is not yet implemented.</p></section>
+
+      <section><h2><code>if</code> and <code>else</code></h2><pre><code><span class="keyword">if</span> (count &gt; <span class="number">0</span>) {
+    <span class="function">print</span>(<span class="string">"positive"</span>)
+} <span class="keyword">else if</span> (count == <span class="number">0</span>) {
+    <span class="function">print</span>(<span class="string">"zero"</span>)
+} <span class="keyword">else</span> {
+    <span class="function">print</span>(<span class="string">"negative"</span>)
+}</code></pre></section>
+
+      <section><h2><code>try</code> and <code>catch</code></h2><pre><code><span class="keyword">try</span> {
+    ProcessModule.run(<span class="string">"missing-program"</span>, [], <span class="string">"."</span>, <span class="number">10</span>)
+} <span class="keyword">catch</span> (error) {
+    <span class="function">print</span>(error)
+}</code></pre></section>
 
       <section><h2>The <code>alonga</code> loop</h2><p><code>alonga</code> repeats while its condition remains true.</p><pre><code><span class="type">intr</span> count = <span class="number">0</span>
 <span class="keyword">alonga</span> (count &lt; <span class="number">3</span>) {
@@ -33,6 +47,16 @@
         <span class="keyword">goto</span> <span class="number">3</span>
         <span class="function">print</span>(<span class="string">"Skipped"</span>)
         <span class="function">print</span>(<span class="string">"Reached"</span>)
+    }
+}</code></pre></section>
+
+      <section><h2><code>break</code> and <code>continue</code></h2><pre><code><span class="keyword">alonga</span> (count &lt; <span class="number">10</span>) {
+    count = count + <span class="number">1</span>
+    <span class="keyword">if</span> (count == <span class="number">3</span>) {
+        <span class="keyword">continue</span>
+    }
+    <span class="keyword">if</span> (count == <span class="number">7</span>) {
+        <span class="keyword">break</span>
     }
 }</code></pre></section>
 

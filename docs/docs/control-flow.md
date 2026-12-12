@@ -2,9 +2,30 @@
 
 ## Implemented control flow
 
-`alonga`, `foreach`, `goto`, and `return` are currently implemented.
-`if`, `else`, `for`, `try`, and `catch` are recognized by the lexer but are
-not yet implemented by the parser.
+`if`, `else`, `alonga`, `foreach`, `try`, `catch`, `break`, `continue`,
+`goto`, and `return` are implemented. `for` is not implemented.
+
+## `if` and `else`
+
+```text
+if (count > 0) {
+    print("positive")
+} else if (count == 0) {
+    print("zero")
+} else {
+    print("negative")
+}
+```
+
+## `try` and `catch`
+
+```text
+try {
+    ProcessModule.run("missing-program", [], ".", 10)
+} catch (error) {
+    print(error)
+}
+```
 
 ## `alonga`
 
@@ -29,6 +50,16 @@ foreach value in values {
     print(value)
 }
 ```
+
+An optional element type can be written before the loop variable:
+
+```text
+foreach intr value in values {
+    print(value)
+}
+```
+
+Use `break` to leave a loop and `continue` to skip to its next iteration.
 
 ## `return`
 

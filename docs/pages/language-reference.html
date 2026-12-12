@@ -91,10 +91,11 @@ score = score + <span class="number">5</span>
           <tbody>
             <tr><td>Arithmetic</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td></tr>
             <tr><td>Comparison</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td></tr>
+            <tr><td>Boolean</td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td></tr>
             <tr><td>Assignment</td><td><code>=</code></td></tr>
           </tbody>
         </table>
-        <p>Multiplication and division bind more tightly than addition and subtraction; comparisons are evaluated after arithmetic. Parentheses group an expression. The parser supports the listed operators, but no <code>&amp;&amp;</code> or <code>||</code> boolean operators; <code>||</code> is used in method return type unions.</p>
+        <p>Multiplication and division bind more tightly than addition and subtraction; comparisons are evaluated after arithmetic. Parentheses group an expression. <code>&amp;&amp;</code> and <code>||</code> combine boolean expressions, and <code>!</code> negates a boolean. <code>||</code> is also used in method return type unions.</p>
       </section>
 
       <section>
