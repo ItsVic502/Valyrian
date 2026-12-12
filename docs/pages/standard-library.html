@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="../assets/images/icon.png">
-  <link rel="apple-touch-icon" href="../assets/images/icon.png">
   <title>Standard Library - Valyrian</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -22,12 +21,12 @@
       <header class="page-header compact">
         <p class="eyebrow">Language</p>
         <h1>Standard library</h1>
-        <p class="lede">Built-in modules for math, random values, JSON, SQLite, and desktop windows.</p>
+        <p class="lede">Built-in modules and types, documented separately for quick lookup.</p>
       </header>
 
       <section>
-        <h2>Using a module</h2>
-        <p>Standard-library modules are available to every Valyrian program. Call their methods by module name; you do not need an <code>import</code> statement. The <code>import</code> directive is for other <code>.vy</code> source files. Put runnable statements inside a method in a class.</p>
+        <h2>Using a library</h2>
+        <p>Standard-library modules are available without an <code>import</code> directive. Call them by name inside a class method.</p>
         <pre><code>class Program {
     def void Main() {
         flt root = MathModule.sqrt(81)
@@ -36,118 +35,19 @@
 }</code></pre>
       </section>
 
-      <section>
-        <h2>MathModule</h2>
-        <table>
-          <thead><tr><th>Member</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>MathModule.sqrt(value)</code></td><td>Square root.</td></tr>
-            <tr><td><code>MathModule.pow(value, exponent)</code></td><td>Raise a value to a power.</td></tr>
-            <tr><td><code>MathModule.abs(value)</code></td><td>Absolute value.</td></tr>
-            <tr><td><code>MathModule.floor(value)</code></td><td>Round down to the nearest integer value.</td></tr>
-            <tr><td><code>MathModule.ceil(value)</code></td><td>Round up to the nearest integer value.</td></tr>
-            <tr><td><code>MathModule.PI</code></td><td>The value of pi.</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <h2>RandomModule</h2>
-        <table>
-          <thead><tr><th>Member</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>RandomModule.intRange(min, max)</code></td><td>Return an integer from <code>min</code> inclusive to <code>max</code> exclusive.</td></tr>
-            <tr><td><code>RandomModule.flt()</code></td><td>Return a floating-point value in the range [0, 1).</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <h2>JsonModule</h2>
-        <table>
-          <thead><tr><th>Member</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>JsonModule.stringify(value)</code></td><td>Serialize a value to a JSON string.</td></tr>
-            <tr><td><code>JsonModule.parse(json)</code></td><td>Parse a JSON object into a dictionary. Returns null when the JSON value is null.</td></tr>
-          </tbody>
-        </table>
-        <pre><code>class Program {
-    def void Main() {
-        strg json = JsonModule.stringify("hello")
-        print(json)
-    }
-}</code></pre>
-      </section>
-
-      <section>
-        <h2>Json</h2>
-        <p><code>Json.parse(text)</code> creates a mutable JSON value. Dotted paths traverse objects and arrays.</p>
-        <table>
-          <thead><tr><th>Member</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>text(path)</code>, <code>number(path)</code>, <code>flag(path)</code></td><td>Read a string, integer, or boolean value.</td></tr>
-            <tr><td><code>has(path)</code>, <code>at(path)</code>, <code>items(path)</code></td><td>Check or traverse JSON values and arrays.</td></tr>
-            <tr><td><code>keys()</code></td><td>Return the keys of the current object.</td></tr>
-            <tr><td><code>set(key, value)</code>, <code>add(key, value)</code></td><td>Mutate an object or array.</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <h2>SqlModule</h2>
-        <p><code>SqlModule.execute(connectionString, query)</code> and the parameterized overload execute statements that do not return rows. <code>SqlModule.query(connectionString, sql)</code> and its parameterized overload return result rows as a list of dictionaries.</p>
-        <pre><code>class Program {
-    def void Main() {
-        SqlModule.execute("Data Source=app.db", "CREATE TABLE notes (text TEXT)")
-        SqlModule.execute("Data Source=app.db",
-            "INSERT INTO notes (text) VALUES ($p0)",
-            ["hello"])
-        list rows = SqlModule.query("Data Source=app.db", "SELECT text FROM notes")
-    }
-}</code></pre>
-      </section>
-
-      <section>
-        <h2>EnvModule</h2>
-        <p><code>EnvModule.load(path)</code> loads an environment file without overriding variables that are already set. <code>EnvModule.get(key)</code> returns a variable or an empty string.</p>
-      </section>
-
-      <section>
-        <h2>HttpModule</h2>
-        <table>
-          <thead><tr><th>Member</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>HttpModule.get(url)</code></td><td>Send an HTTP GET request.</td></tr>
-            <tr><td><code>HttpModule.get(url, header, value)</code></td><td>Send a GET request with one custom header.</td></tr>
-            <tr><td><code>HttpModule.post(url, json)</code></td><td>Send JSON in an HTTP POST request.</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <h2>FernetModule</h2>
-        <p><code>FernetModule.encrypt(key, text)</code> and <code>FernetModule.decrypt(key, token)</code> use a 32-byte base64url key compatible with Python's Fernet format.</p>
-      </section>
-
-      <section>
-        <h2>ProcessModule</h2>
-        <p><code>ProcessModule.run(program, args, directory, timeoutSeconds)</code> starts a program without a shell and returns an object with <code>code</code> and <code>output</code>. An optional fifth argument supplies standard input.</p>
-      </section>
-
-      <section>
-        <h2>SystemModule</h2>
-        <p>The Linux module provides CPU temperature and percentage, memory and disk usage, process memory, and system uptime.</p>
-      </section>
-
-      <section>
-        <h2>DiscordModule</h2>
-        <p>Discord support includes bot setup and event handling, REST API calls, messages, embeds, components, modals, slash commands, autocomplete, reactions, timers, voice joins, presence updates, and message purging.</p>
-      </section>
-
-      <section>
-        <h2>UIModule</h2>
-        <p><code>UIModule.startWindow(title, width, height)</code> opens a desktop window with the specified title and dimensions. The call runs the desktop application until its window is closed.</p>
-        <pre><code>UIModule.startWindow("Valyrian app", 800, 600)</code></pre>
+      <section class="card-grid" aria-label="Standard library modules">
+        <a class="topic-card" href="libs/math.html"><span class="topic-number">01</span><h2>MathModule</h2><p>Roots, powers, rounding, and pi.</p></a>
+        <a class="topic-card" href="libs/random.html"><span class="topic-number">02</span><h2>RandomModule</h2><p>Integer ranges and random floats.</p></a>
+        <a class="topic-card" href="libs/json-module.html"><span class="topic-number">03</span><h2>JsonModule</h2><p>Serialization and object parsing.</p></a>
+        <a class="topic-card" href="libs/json.html"><span class="topic-number">04</span><h2>Json</h2><p>Mutable values and dotted paths.</p></a>
+        <a class="topic-card" href="libs/sql.html"><span class="topic-number">05</span><h2>SqlModule</h2><p>SQLite statements and parameterized queries.</p></a>
+        <a class="topic-card" href="libs/env.html"><span class="topic-number">06</span><h2>EnvModule</h2><p>Environment files and variables.</p></a>
+        <a class="topic-card" href="libs/http.html"><span class="topic-number">07</span><h2>HttpModule</h2><p>HTTP GET and POST requests.</p></a>
+        <a class="topic-card" href="libs/fernet.html"><span class="topic-number">08</span><h2>FernetModule</h2><p>Fernet-compatible encryption.</p></a>
+        <a class="topic-card" href="libs/process.html"><span class="topic-number">09</span><h2>ProcessModule</h2><p>Direct process execution.</p></a>
+        <a class="topic-card" href="libs/system.html"><span class="topic-number">10</span><h2>SystemModule</h2><p>Linux system metrics.</p></a>
+        <a class="topic-card" href="libs/discord.html"><span class="topic-number">11</span><h2>DiscordModule</h2><p>Gateway, REST, and interactions.</p></a>
+        <a class="topic-card" href="libs/ui.html"><span class="topic-number">12</span><h2>UIModule</h2><p>Avalonia desktop windows.</p></a>
       </section>
 
       <footer class="page-footer"><a href="language-reference.html">Language reference <span aria-hidden="true">→</span></a></footer>

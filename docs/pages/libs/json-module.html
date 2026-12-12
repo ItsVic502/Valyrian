@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JsonModule - Valyrian</title><link rel="icon" type="image/png" href="../../assets/images/icon.png"><link rel="stylesheet" href="../../css/style.css"></head><body><div class="docs-layout">
+<aside class="sidebar"><a class="sidebar-brand" href="../docs.html"><img src="../../assets/images/icon.png" alt=""><span>Valyrian</span></a><nav><div class="nav-section"><p class="nav-title">Standard library</p><a href="../standard-library.html">Library index</a><a href="math.html">MathModule</a><a href="random.html">RandomModule</a><a class="active" href="json-module.html">JsonModule</a><a href="json.html">Json</a><a href="sql.html">SqlModule</a></div></nav></aside>
+<main class="content"><header class="page-header compact"><p class="eyebrow">Standard library</p><h1>JsonModule</h1><p class="lede">JSON serialization and object parsing.</p></header>
+<section><h2>Members</h2><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>stringify(value)</code></td><td>Serialize a value to JSON text.</td></tr><tr><td><code>parse(json)</code></td><td>Parse a JSON object into a dictionary.</td></tr><tr><td><code>text(obj, key)</code></td><td>Read a text field from an object or SQL row.</td></tr></tbody></table><p><code>parse</code> returns <code>null</code> for JSON <code>null</code> and is intended for JSON objects.</p></section>
+<section><h2>Example</h2><pre><code>strg text = JsonModule.stringify("hello")
+dict data = JsonModule.parse("{\"name\":\"Ada\"}")
+strg name = JsonModule.text(data, "name")</code></pre></section>
+<footer class="page-footer"><a href="json.html">Next: Json →</a></footer></main></div><script src="../../js/docs-nav.js" defer></script></body></html>

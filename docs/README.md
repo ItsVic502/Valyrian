@@ -14,6 +14,8 @@ documentation website.
 - `examples.html` - Runnable language examples.
 - `cli.html` - Command-line usage and portable publishing.
 - `docs/` - Maintainable Markdown source pages.
+- `docs/libs/` - One Markdown page per standard-library module.
+- `pages/libs/` - One rendered HTML page per standard-library module.
 - `style.css` - Shared responsive documentation theme.
 
 Open `index.html` directly in a browser, or serve the folder with any static

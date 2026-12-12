@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ProcessModule - Valyrian</title><link rel="icon" type="image/png" href="../../assets/images/icon.png"><link rel="stylesheet" href="../../css/style.css"></head><body><div class="docs-layout">
+<aside class="sidebar"><a class="sidebar-brand" href="../docs.html"><img src="../../assets/images/icon.png" alt=""><span>Valyrian</span></a><nav><div class="nav-section"><p class="nav-title">Standard library</p><a href="../standard-library.html">Library index</a><a href="env.html">EnvModule</a><a href="http.html">HttpModule</a><a href="fernet.html">FernetModule</a><a class="active" href="process.html">ProcessModule</a><a href="system.html">SystemModule</a></div></nav></aside>
+<main class="content"><header class="page-header compact"><p class="eyebrow">Standard library</p><h1>ProcessModule</h1><p class="lede">Direct process execution without a shell.</p></header>
+<section><h2>Members</h2><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>run(program, args, directory, timeoutSeconds)</code></td><td>Run a process.</td></tr><tr><td><code>run(program, args, directory, timeoutSeconds, input)</code></td><td>Run with standard input.</td></tr></tbody></table><p>The result has <code>code</code> and <code>output</code> fields.</p></section>
+<section><h2>Example</h2><pre><code>ProcessResult result = ProcessModule.run(
+    "python",
+    ["--version"],
+    ".",
+    10)
+print(result.code)
+print(result.output)</code></pre><p>A timeout throws an exception after the configured number of seconds.</p></section>
+<footer class="page-footer"><a href="system.html">Next: SystemModule →</a></footer></main></div><script src="../../js/docs-nav.js" defer></script></body></html>

@@ -87,6 +87,5 @@ class Program {
 }
 ```
 
-`if`, `else`, `for`, `try`, and `catch` are recognized by the lexer but are not
-implemented by the parser yet. They cannot currently be used as executable
-statements.
+`for` is the control keyword that is not yet implemented. `break` and
+`continue` are generated inside supported loop bodies.
