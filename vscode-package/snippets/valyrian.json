@@ -1,0 +1,46 @@
+{
+  "Class Template": {
+    "prefix": "class",
+    "body": [
+      "class $1 {",
+      "\tdef void @this.init() {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Créer une classe Valyrian"
+  },
+  "Program EntryPoint": {
+    "prefix": "program",
+    "body": [
+      "class Program {",
+      "\tdef void Main() {",
+      "\t\tprint(\"$1\")",
+      "\t}",
+      "}"
+    ],
+    "description": "Créer le point d'entrée Program.Main()"
+  },
+  "Function Definition": {
+    "prefix": "def",
+    "body": [
+      "def ${1:void} ${2:name}(${3}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Définir une fonction"
+  },
+  "Try-Except-Finally": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "\t$1",
+      "} except (ex) {",
+      "\tprint(ex)",
+      "} finally {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Bloc try/except/finally"
+  }
+}
