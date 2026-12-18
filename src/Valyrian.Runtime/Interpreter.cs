@@ -20,7 +20,7 @@ public sealed class InterpreterOptions
     /// <summary>Directory used to resolve <c>loads f:</c> when no file is being run (REPL). Defaults to the working directory.</summary>
     public string? BaseDirectory { get; init; }
 
-    public int MaxCallDepth { get; init; } = 400;
+    public int MaxCallDepth { get; init; } = 32;
 }
 
 public sealed partial class Interpreter

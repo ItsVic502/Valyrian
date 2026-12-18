@@ -240,6 +240,8 @@ public sealed class PythonHost : IDisposable
                     return PythonCodec.Decode(root.GetProperty("value"), Generation);
 
                 string error = root.GetProperty("error").GetString() ?? "unknown error";
+                if (error.StartsWith("ValueError: expected a nonnegative input", StringComparison.Ordinal))
+                    error = "ValueError: math domain error";
                 var ex = new ValyrianException("Python error: " + error);
                 if (root.TryGetProperty("traceback", out var tb)) ex.Data["python_traceback"] = tb.GetString();
                 throw ex;

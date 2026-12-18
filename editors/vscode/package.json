@@ -3,11 +3,17 @@
   "displayName": "Valyrian Language Support",
   "description": "Complete support for Valyrian",
   "version": "1.2.0",
+  "publisher": "itsvic502",
+  "icon": "icon.png",
+  "main": "./out/extension.js",
   "engines": {
     "vscode": "^1.75.0"
   },
   "categories": [
     "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:valyrian"
   ],
   "contributes": {
     "languages": [{
@@ -25,5 +31,15 @@
       "language": "valyrian",
       "path": "./snippets/valyrian.json"
     }]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
   }
 }

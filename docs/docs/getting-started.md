@@ -53,7 +53,7 @@ Load a named package or a source file with `loads`:
 
 ```text
 loads n:IO
-loads f:packages\Genshin\db.vy
+loads f:lib/helpers.vy
 ```
 
 - `n:` loads a package (`valyrian packages` lists them).

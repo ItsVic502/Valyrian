@@ -9,8 +9,6 @@ names available in the package catalog include:
 | `Crypto` | GUID, hashing, hexadecimal, and random-key helpers |
 | `Discord` | Discord gateway and REST integration |
 | `Env` | Environment variables and the working directory |
-| `Genshin` | Genshin API data |
-| `GitHub` | GitHub repository, issue, and user operations |
 | `IO` | Console and file operations |
 | `JSON` | JSON parsing and serialization |
 | `Math` | Mathematical operations |

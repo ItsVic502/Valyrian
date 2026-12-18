@@ -8,7 +8,7 @@
       "\t}",
       "}"
     ],
-    "description": "Créer une classe Valyrian"
+    "description": "Create a Valyrian class"
   },
   "Program EntryPoint": {
     "prefix": "program",
@@ -19,7 +19,7 @@
       "\t}",
       "}"
     ],
-    "description": "Créer le point d'entrée Program.Main()"
+    "description": "Create a Program.Main entry point"
   },
   "Function Definition": {
     "prefix": "def",
@@ -28,7 +28,7 @@
       "\t$0",
       "}"
     ],
-    "description": "Définir une fonction"
+    "description": "Define a function"
   },
   "Try-Except-Finally": {
     "prefix": "try",
@@ -41,6 +41,6 @@
       "\t$0",
       "}"
     ],
-    "description": "Bloc try/except/finally"
+    "description": "Create a try/except/finally block"
   }
 }

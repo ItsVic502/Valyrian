@@ -124,7 +124,7 @@ print(add(2, 3), add(left = 1, right = 2))   # named arguments
   their type (`def void greet(name)`), which makes them `dyn`.
 - A `void` function returns `null`.
 - Return-type unions: `def (int||str) findValue()`.
-- Recursion is limited to 400 nested calls; going deeper is an error.
+- Recursion is limited to 32 nested calls; going deeper is an error.
 - `async` and `await` are accepted; calls run synchronously, and .NET `Task`
   results are awaited for you.
 
