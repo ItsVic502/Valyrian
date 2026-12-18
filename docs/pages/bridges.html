@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="../assets/images/icon.png"><link rel="apple-touch-icon" href="../assets/images/icon.png"><title>Command-Line Interface - Valyrian</title><link rel="stylesheet" href="../css/style.css"></head>
+<body>
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="docs.html"><img src="../assets/images/icon.png" alt=""><span>Valyrian</span></a>
+      <nav>
+        <div class="nav-section"><p class="nav-title">Introduction</p><a href="../index.html">Home</a><a href="docs.html">Overview</a><a href="getting-started.html">Getting started</a></div>
+        <div class="nav-section"><p class="nav-title">Language</p><a href="language-reference.html">Language reference</a><a href="standard-library.html">Standard library</a><a class="active" href="bridges.html">Bridges</a><a href="control-flow.html">Control flow</a><a href="examples.html">Examples</a></div>
+        <div class="nav-section"><p class="nav-title">Tools</p><a href="cli.html">Command-line interface</a></div>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="page-header compact"><p class="eyebrow">Language</p><h1>Bridges: C# and Python</h1><p class="lede">Use any .NET library and any Python module from a Valyrian program.</p></header>
+      <section><p>Bridges let a Valyrian program use code that already exists in other
+ecosystems: any .NET library, and any Python module.</p>
+<pre><code>loads dll:libs/MyLib.dll as lib       # a .NET assembly
+loads cs:System.IO.Path as Path       # one .NET type
+loads py:math                         # a Python module
+loads py:numpy as np                  # ... with an alias
+loads n:Bridge                        # the Bridge package (Bridge.python, Bridge.type, ...)
+</code></pre>
+<blockquote>
+<p><strong>Warning.</strong> Bridges run arbitrary code with your permissions. Only load libraries and
+modules you trust. Run a program with <code>valyrian --no-interop file.vy</code> to
+refuse <code>py:</code>, <code>dll:</code>, <code>cs:</code>, <code>Bridge</code> and <code>Process</code>.</p>
+</blockquote>
+</section>
+      <section><h2>C&#35;</h2>
+<h3>Loading</h3>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loads dll:path/Lib.dll as lib</code></td>
+<td><code>lib.TypeName</code> reaches the public types of the assembly. Without <code>as</code>, the alias is the last part of the assembly name. Dependencies next to the DLL are found automatically.</td>
+</tr>
+<tr>
+<td><code>loads cs:System.Text.StringBuilder as StringBuilder</code></td>
+<td>Binds one type. Without <code>as</code>, the alias is the type name.</td>
+</tr>
+<tr>
+<td><code>Bridge.type("System.Math")</code></td>
+<td>Same as <code>cs:</code>, as an expression. Generic types use the .NET syntax: <code>Bridge.type("System.Collections.Generic.List</code>1[System.String]")`.</td>
+</tr>
+<tr>
+<td><code>Bridge.loadDll(path)</code></td>
+<td>Same as <code>dll:</code>, as an expression.</td>
+</tr>
+</tbody>
+</table>
+<p>Relative DLL paths are resolved from the running file's folder, then from the
+working directory.</p>
+<h3>Using types</h3>
+<pre><code>loads dll:csharp-lib/out/SampleLib.dll as lib
+loads cs:System.IO.Path as Path
+
+print(lib.Calculator.add(2, 3))              # static method, picks the int overload
+print(lib.Calculator.greet(name = &quot;Ada&quot;))    # named argument
+print(lib.Calculator.greet())                # optional argument
+
+c = lib.Counter(10)                          # calling a type constructs it
+c.increment(by = 5)                          # instance method
+c.label = &quot;clicks&quot;                           # property setter
+print(c.count, c)                            # property getter, ToString()
+
+print(Path.getFileName(&quot;a/b.txt&quot;))
+</code></pre>
+<ul>
+<li>Member names are matched case-insensitively: <code>add</code> finds <code>Add</code>.</li>
+<li><code>Foo</code> also matches <code>FooAsync</code>. Methods that return a <code>Task</code> are awaited, so
+  <code>await</code> is optional.</li>
+<li>When several overloads fit, the one needing the fewest conversions wins.
+  When none fits, the error lists the candidates.</li>
+<li>A misspelled member produces a "Did you mean ..." hint.</li>
+<li>Exceptions thrown by .NET code are normal Valyrian errors and can be caught
+  with <code>try</code> / <code>except</code>.</li>
+</ul>
+<h3>Converting values</h3>
+<table>
+<thead>
+<tr>
+<th>Valyrian</th>
+<th>Accepted where .NET expects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td><code>byte</code> ... <code>long</code>, <code>float</code>, <code>double</code>, <code>decimal</code>, enums</td>
+</tr>
+<tr>
+<td><code>flt</code></td>
+<td><code>float</code>, <code>double</code>, <code>decimal</code>; integer types only when the value is whole</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>string</code>, <code>char</code> (1 character), enums (by name), <code>Guid</code>, <code>Uri</code>, <code>DateTime</code>, <code>DateTimeOffset</code>, <code>TimeSpan</code>, <code>byte[]</code> (UTF-8)</td>
+</tr>
+<tr>
+<td><code>bool</code>, <code>null</code></td>
+<td><code>bool</code>, any reference or nullable type</td>
+</tr>
+<tr>
+<td><code>list</code>, <code>tupl</code></td>
+<td><code>T[]</code>, <code>List&lt;T&gt;</code>, <code>IEnumerable&lt;T&gt;</code>, <code>IList&lt;T&gt;</code>, <code>HashSet&lt;T&gt;</code> (elements are converted too)</td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td><code>Dictionary&lt;K,V&gt;</code>, <code>IDictionary&lt;K,V&gt;</code>, <code>IReadOnlyDictionary&lt;K,V&gt;</code></td>
+</tr>
+<tr>
+<td>function or lambda</td>
+<td>any delegate: <code>Func&lt;&gt;</code>, <code>Action&lt;&gt;</code>, <code>Comparison&lt;&gt;</code> ...</td>
+</tr>
+</tbody>
+</table>
+<p>Results come back as follows: integer types become <code>int</code>; <code>float</code>, <code>double</code>
+and <code>decimal</code> become <code>flt</code>; <code>char</code> becomes <code>str</code>; arrays, <code>List&lt;T&gt;</code>, LINQ
+results and other collections become a <code>list</code> (a copy); dictionaries become a
+<code>dict</code> (a copy); <code>JsonNode</code> becomes <code>dict</code> / <code>list</code> / values. Everything else
+stays a .NET object that you can keep calling methods on.</p>
+<h3>Not supported</h3>
+<p><code>ref</code> / <code>out</code> parameters, events, extension methods, and generic methods whose
+type arguments cannot be <code>object</code>. Collections are copied when they cross the
+bridge, so changing a returned list does not change the .NET object.</p>
+</section><section><h2>Python</h2>
+<h3>Requirements</h3>
+<p>Python 3.8 or newer. Valyrian looks for it in this order: the
+<code>VALYRIAN_PYTHON</code> environment variable, <code>python3</code>, <code>python</code>, <code>py -3</code>. Check
+with <code>Bridge.python.available()</code> and <code>Bridge.python.executable()</code>.</p>
+<h3>Loading modules</h3>
+<pre><code>loads py:math
+loads py:json as pyjson
+loads py:os.path as ospath
+
+print(math.sqrt(16), math.pi)
+print(pyjson.dumps({ name: &quot;Ada&quot; }, indent = 2))   # keyword arguments work
+</code></pre>
+<h3>The <code>Bridge.python</code> object</h3>
+<pre><code>loads n:Bridge
+py = Bridge.python
+
+py.exec(&quot;def double(x):\n    return x * 2&quot;)   # run statements
+print(py.eval(&quot;double(21)&quot;))                   # evaluate an expression
+py.set(&quot;items&quot;, [3, 1, 2])                     # define a Python variable
+print(py.eval(&quot;sorted(items)&quot;))
+print(py.get(&quot;items&quot;))                         # read it back
+py.addPath(&quot;libs&quot;)                             # make ./libs importable
+m = py.import(&quot;mymodule&quot;)                      # same as loads py:mymodule
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import(name)</code></td>
+<td>Import a module and return a reference</td>
+</tr>
+<tr>
+<td><code>eval(expression)</code></td>
+<td>Evaluate an expression and return the value</td>
+</tr>
+<tr>
+<td><code>exec(code)</code></td>
+<td>Execute statements in the shared Python namespace</td>
+</tr>
+<tr>
+<td><code>set(name, value)</code>, <code>get(name)</code></td>
+<td>Write and read variables of that namespace</td>
+</tr>
+<tr>
+<td><code>addPath(directory)</code></td>
+<td>Add a folder to Python's module search path</td>
+</tr>
+<tr>
+<td><code>script(path, args...)</code></td>
+<td>Run a script file as a separate process and return its output. A non-zero exit code is an error that includes stderr.</td>
+</tr>
+<tr>
+<td><code>version()</code>, <code>available()</code>, <code>executable()</code></td>
+<td>Information about the interpreter</td>
+</tr>
+<tr>
+<td><code>useExecutable(path)</code></td>
+<td>Choose the interpreter (restarts the worker)</td>
+</tr>
+<tr>
+<td><code>timeout(milliseconds)</code></td>
+<td>Limit for one call; <code>0</code> removes the limit. Default: 60 s</td>
+</tr>
+<tr>
+<td><code>release(ref)</code></td>
+<td>Free a Python reference you no longer need</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>Stop the Python process</td>
+</tr>
+</tbody>
+</table>
+<h3>How it works</h3>
+<p>Valyrian starts one long-lived Python process the first time it is needed and
+talks to it with JSON messages. State (imported modules, variables, objects)
+lives as long as that process does. What the Python code prints appears in the
+terminal in the right order, interleaved with Valyrian's own output.</p>
+<h3>Converting values</h3>
+<table>
+<thead>
+<tr>
+<th>Valyrian</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>flt</code>, <code>str</code>, <code>bool</code>, <code>null</code></td>
+<td><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>None</code></td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>list</code></td>
+</tr>
+<tr>
+<td><code>tupl</code></td>
+<td><code>tuple</code></td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td><code>dict</code></td>
+</tr>
+<tr>
+<td>Python reference</td>
+<td>the same Python object</td>
+</tr>
+</tbody>
+</table>
+<p>Coming back, <code>int</code>, <code>float</code> (including <code>inf</code> and <code>nan</code>), <code>str</code>, <code>bool</code>, <code>None</code>,
+<code>bytes</code>, and the exact built-in <code>list</code>, <code>tuple</code>, <code>set</code>, <code>dict</code> types are
+<strong>copied</strong> into Valyrian values. Every other object (modules, functions,
+instances, <code>Counter</code>, <code>OrderedDict</code>, <code>namedtuple</code>, numpy arrays, ...) stays in
+Python and is represented by a reference. You can read attributes, call
+methods, index, assign, iterate and take <code>len()</code> of a reference:</p>
+<pre><code>loads py:collections
+c = collections.Counter(&quot;abracadabra&quot;)
+print(c.most_common(2), len(c))     # [(&quot;a&quot;, 5), (&quot;b&quot;, 2)] 5
+</code></pre>
+<h3>Errors</h3>
+<p>An exception raised by Python is a Valyrian error that can be caught:</p>
+<pre><code>try { math.sqrt(-1) } except (e) { print(e) }   # Python error: ValueError: math domain error
+</code></pre>
+<p>Set <code>VALYRIAN_DEBUG=1</code> to see the Python traceback when a program fails.</p>
+<p>If a call exceeds the time limit, the Python process is stopped; the next call
+starts a fresh one. References obtained before that point are rejected with an
+error instead of pointing at the wrong object.</p>
+<h3>Not supported</h3>
+<p>Passing Valyrian functions to Python (callbacks), reading from standard input
+in Python (<code>input()</code> sees an empty stream), integers beyond 64 bits (they
+arrive as <code>flt</code>), and sharing one object between two different Python
+processes.</p>
+</section><section><h2>Choosing between the bridges and packages</h2>
+<p>Use a built-in package (<code>IO</code>, <code>JSON</code>, <code>Math</code>, <code>VNET</code>, ...) when one exists.
+Reach for a bridge when you need a library that has no Valyrian package, such
+as an existing .NET assembly or a Python library like <code>statistics</code> or <code>numpy</code>.</p></section>
+      <footer class="page-footer"><a href="cli.html">Next: Command-line interface <span aria-hidden="true">→</span></a></footer>
+    </main>
+  </div>
+  <script src="../js/docs-nav.js" defer></script>
+</body>
+</html>

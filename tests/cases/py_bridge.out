@@ -1,0 +1,8 @@
+4.0 2 3.141592653589793
+{"langs": ["py", "vy"], "name": "Ada"}
+{"a": [1, 2, {"b": null}], "t": true}
+5.25 5
+42
+[1, 2, 3]
+2026 2026-12-16 py:datetime.date
+caught: Python error: ValueError: math domain error

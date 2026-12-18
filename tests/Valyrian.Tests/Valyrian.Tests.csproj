@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Valyrian.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Valyrian.Runtime\Valyrian.Runtime.csproj" />
+    <ProjectReference Include="..\..\src\Valyrian.Packages.Standard\Valyrian.Packages.Standard.csproj" />
+    <!-- the sample C# library doubles as the fixture for the C# bridge tests -->
+    <ProjectReference Include="..\..\examples\csharp-lib\SampleLib\SampleLib.csproj" />
+  </ItemGroup>
+</Project>

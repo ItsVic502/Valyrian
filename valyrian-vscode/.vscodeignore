@@ -1,4 +1,0 @@
-.vscode/**
-*.vsix
-node_modules/**
-npm-debug.log

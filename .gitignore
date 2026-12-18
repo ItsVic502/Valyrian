@@ -43,3 +43,8 @@ temp/
 *.temp
 
 */bin/
+# Built sample library used by examples/bridge-csharp.vy
+/examples/csharp-lib/out/
+
+# Final build outputs
+/builds/

@@ -1,11 +1,8 @@
 # Control Flow
 
-## Implemented control flow
-
-`if`, `else`, `alonga`, `foreach`, `try`, `catch`, `break`, `continue`,
-`goto`, and `return` are implemented. `for` is not implemented.
-
 ## `if` and `else`
+
+Conditions are parenthesized:
 
 ```text
 if (count > 0) {
@@ -17,75 +14,78 @@ if (count > 0) {
 }
 ```
 
-## `try` and `catch`
-
-```text
-try {
-    ProcessModule.run("missing-program", [], ".", 10)
-} catch (error) {
-    print(error)
-}
-```
+`else` may also start on the line after the closing brace. `0`, `""`, `null`,
+`false` and empty collections are false; everything else is true.
 
 ## `alonga`
 
-`alonga` checks its condition before each iteration. Update values used by the
-condition inside the loop so it can eventually become false:
+`alonga` is the while loop:
 
 ```text
-intr count = 0
+int count = 0
 alonga (count < 3) {
+    print(count)
     count = count + 1
 }
 ```
 
-## Foreach
+The condition is checked before each iteration.
 
-`foreach` assigns each collection item to the loop variable, then executes the
-body once for that item:
+## `for each`
 
 ```text
-list values = [1, 2, 3]
-foreach value in values {
-    print(value)
+for each item in [10, 20, 30] {
+    print(item)
 }
+for each i in range(3) { print(i) }
+for each ch in "abc" { print(ch) }
+for each key in { a: 1 } { print(key) }
 ```
 
-An optional element type can be written before the loop variable:
+Lists, tuples, strings (characters), dictionaries (keys), Python references and
+.NET collections can be iterated. Iterating a list works on a snapshot, so
+changing the list inside the loop is safe.
+
+## `break`, `continue` and `return`
+
+`break` leaves the nearest loop, `continue` jumps to its next iteration, and
+`return value` leaves the current function:
 
 ```text
-foreach intr value in values {
-    print(value)
-}
-```
-
-Use `break` to leave a loop and `continue` to skip to its next iteration.
-
-## `return`
-
-`return` exits the current method. Add an expression to return a value:
-
-```text
-def intr doubleValue(intr value) {
-    return value * 2
+def int find(list items, int target) {
+    for each item in items {
+        if (item == target) { return item * 100 }
+    }
+    return -1
 }
 ```
 
 ## `goto`
 
-`goto` jumps to a numbered statement in the current method body. Numbering
-starts at 1; keep the target within the same method. It is usually clearer to
-use a loop when one fits the problem.
+`goto` accepts a line number and continues at the first statement that starts
+on that line or later, inside the same block or an enclosing one:
 
 ```text
-class Program {
-    def void Main() {
-        goto 3
-        print("Skipped")
-        print("Reached")
-    }
+goto 3
+print("Skipped")
+print("Reached")
+```
+
+A jump backwards creates a loop (and can create an endless one). A loop is
+usually clearer.
+
+## `try`, `except`, and `finally`
+
+```text
+try {
+    print("work")
+} except(error) {
+    print(error)
+} finally {
+    print("cleanup")
 }
 ```
 
-`for` is the control keyword that is not yet implemented. `break` and
-`continue` are generated inside supported loop bodies.
+The exception variable is optional. `except` catches Valyrian errors, errors
+raised by .NET code and errors raised by Python code. `finally` always runs,
+including after `return`, `break` and uncaught errors.

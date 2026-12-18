@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Valyrian.Runtime</RootNamespace>
+    <AssemblyName>Valyrian.Runtime</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Valyrian.Core\Valyrian.Core.csproj" />
+  </ItemGroup>
+</Project>

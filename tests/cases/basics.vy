@@ -1,0 +1,11 @@
+# literals, arithmetic and formatting
+print(7 / 2, 7 // 2, -7 // 2, 7 % 3, -7 % 3, 2 ** 10, 2 ** 3 ** 2, -2 ** 2)
+print(1.5 + 1, 10 / 4, 4.0 / 2, 3 * 1.0)
+print("a" + 1, 1 + "a", "ab" * 3)
+print(1 == 1.0, "a" == "a", [1, 2] == [1, 2], (1, 2) == (1, 2), null == null)
+print(1 < 2 && 2 < 3, !true, true |x| true, false |?| true, false || true)
+print("tab\there", "quote\"inside", "back\\slash")
+print([1, "two", 3.5, null, true], (1,), (), { k: "v", n: 2 })
+print(len("héllo"), len([1, 2, 3]), len({ a: 1 }))
+print(int("42") + 1, flt("2.5") * 2, str(3.0), int(3.9), bool(0), bool("x"))
+print("é ü ✓")

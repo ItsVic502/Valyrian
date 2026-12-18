@@ -1,55 +1,65 @@
 # Command-Line Interface
 
-## Run a program
-
-From the repository root, run a sample using the .NET 10 SDK:
+Run a source file with the Valyrian CLI project:
 
 ```powershell
-dotnet run -- run --file .\examples\main.vy
+dotnet run --project src/Valyrian.Cli -- examples/hello.vy
 ```
 
-The CLI also accepts the input path directly:
-
-```powershell
-dotnet run -- .\examples\main.vy
-```
-
-The `--` separates options for `dotnet run` from arguments passed to Valyrian.
-If you have the executable available, substitute `valyrian` for
-`dotnet run --`. Quote file paths containing spaces.
-
-Run the CLI with no arguments to display supported command forms:
+Once built or installed, use the executable directly:
 
 ```text
-Valyrian CLI usage:
-  valyrian run --file <my_program.vy>
-  valyrian <my_program.vy>
+valyrian program.vy
+valyrian run program.vy          # same thing (also: valyrian run --file program.vy)
 ```
 
-There are no separate `--help` or version commands at this time. Missing files
-and parse or runtime failures are printed as errors in the terminal.
+## Commands
 
-## Imports
+| Command | Purpose |
+|---|---|
+| `valyrian <file.vy>` / `valyrian run <file.vy>` | Run a program |
+| `valyrian check <file.vy>` | Parse only and show namespace, imports and statement count |
+| `valyrian repl` | Interactive prompt (also what you get with no arguments) |
+| `valyrian packages` | List the available packages |
+| `valyrian packages <Name>` | List the functions of one package |
+| `valyrian version`, `valyrian help` | Version and usage |
 
-An `import "relative-path.vy"` directive loads source relative to the file
-containing the import. Imports can be nested. See the `examples/main.vy` and
-`examples/utils.vy` pair.
+## Options
 
-## Build for Windows
+| Option | Effect |
+|---|---|
+| `--no-interop` | Refuse `loads py:`, `loads dll:`, `loads cs:` and the `Bridge` and `Process` packages |
 
-Run the build script from the repository root:
+## Environment
+
+| Variable | Effect |
+|---|---|
+| `VALYRIAN_PYTHON` | Python interpreter used by the Python bridge |
+| `VALYRIAN_DEBUG=1` | Show Python tracebacks and .NET stack traces for internal errors |
+
+## Errors
+
+Syntax and runtime errors show the file, line and column with the offending
+line:
+
+```text
+error: Undefined variable 'countr'. Did you mean: counter?
+  --> main.vy:2:7
+  |
+2 | print(countr)
+  |       ^
+```
+
+The exit code is `0` on success, `1` for a Valyrian error and `2` for wrong usage.
+
+## Build
 
 ```powershell
-.\dev\build.bat
+dotnet build Valyrian.sln
+dotnet run --project tests/Valyrian.Tests        # run the tests
+scripts\build.bat                                # Windows: classic + portable builds
+installer\build-installer.ps1                    # Windows installer (needs Inno Setup)
 ```
 
-It publishes a framework-dependent build to `builds\classic\win-x64` and a
-self-contained build to `builds\portable\win-x64`. The former requires the
-matching .NET runtime on its destination machine; the latter includes it.
-This script targets Windows x64.
-
-To publish the portable version directly:
-
-```powershell
-dotnet publish .\Valyrian.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o .\builds\portable\win-x64
-```
+The SQL, Discord and UI packages need NuGet packages. To build without them, add
+`-p:ValyrianIntegrations=false`.

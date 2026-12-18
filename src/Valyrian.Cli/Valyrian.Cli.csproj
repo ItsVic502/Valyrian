@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>valyrian</AssemblyName>
+    <RootNamespace>Valyrian.Cli</RootNamespace>
+    <SelfContained>false</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <!-- single-file only when running 'dotnet publish' -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <PublishSingleFile>true</PublishSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Valyrian.Runtime\Valyrian.Runtime.csproj" />
+    <ProjectReference Include="..\Valyrian.Packages.Standard\Valyrian.Packages.Standard.csproj" />
+    <!-- SQL / Discord / UI packages need NuGet packages. Build without them with: -p:ValyrianIntegrations=false -->
+    <ProjectReference Include="..\Valyrian.Packages.Integrations\Valyrian.Packages.Integrations.csproj"
+                      Condition="'$(ValyrianIntegrations)' != 'false'" />
+  </ItemGroup>
+</Project>

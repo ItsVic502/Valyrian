@@ -1,0 +1,29 @@
+{
+  "name": "valyrian-lang",
+  "displayName": "Valyrian Language Support",
+  "description": "Complete support for Valyrian",
+  "version": "1.2.0",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "valyrian",
+      "aliases": ["Valyrian", "valyrian"],
+      "extensions": [".vy"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "valyrian",
+      "scopeName": "source.vy",
+      "path": "./syntaxes/valyrian.tmLanguage.json"
+    }],
+    "snippets": [{
+      "language": "valyrian",
+      "path": "./snippets/valyrian.json"
+    }]
+  }
+}

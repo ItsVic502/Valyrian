@@ -1,10 +1,19 @@
 # Language Reference
 
-Valyrian source files use the `.vy` extension. The runtime reads the source,
-lexes and parses it, generates C#, compiles it in memory with Roslyn, and runs
-`Program.Main`.
+Valyrian source files use the `.vy` extension. A source file is tokenized,
+parsed into a `ProgramCompilationUnit` (namespace, imports and statements) and
+executed by a tree-walking interpreter.
+
+## Program structure
+
+A file may start with a namespace, then contains `loads` directives, classes,
+functions and statements. Top-level statements run in order. After that, if a
+class named `Program` has a `Main` method, it is executed.
 
 ```text
+namespace : Valyrian.MainApp
+loads n:IO
+
 class Program {
     def void Main() {
         print("Hello")
@@ -12,65 +21,51 @@ class Program {
 }
 ```
 
-## Program structure
+The `Program` class may only contain `Main`. Scripts without a `Program` class
+simply run their statements.
 
-The top level contains `class` declarations. The executable entry point is
-`Main` inside a class named `Program`.
-
-```text
-class Program {
-    def void Main() {
-        // Statements
-    }
-}
-```
-
-Additional classes can be declared in the entry file or loaded with `import`.
-Methods are declared inside a class using `def`, a return type, a name, and
-comma-separated typed parameters.
-
-```text
-class Calculator {
-    def intr add(intr left, intr right) {
-        return left + right
-    }
-}
-```
-
-## Types
-
-| Keyword | Generated C# type | Purpose |
-|---|---|---|
-| `intr` / `int` | `int` | 32-bit integer |
-| `flt` | `double` | 64-bit floating-point number |
-| `strg` / `str` | `string` | Text |
-| `bool` | `bool` | Boolean |
-| `list` | `List<object>` | Ordered collection |
-| `dict` | `Dictionary<string, object>` | String-keyed dictionary |
-| `void` | `void` | Method with no return value |
-| `tupl` | — | Reserved; not mapped for variable declarations |
-
-Union return types are mapped to `object`. Separate return types with `||`:
-
-```text
-def strg || void findName() {
-    return "Ada"
-}
-```
+Lines starting with `#` are comments (also after code on the same line).
+There are no semicolons. A statement ends at the end of the line, but a line
+ending with a binary operator, or a line break inside `(...)` or `[...]`,
+continues the expression.
 
 ## Variables
 
-Declare a variable with a type, name, and `=`. Reassign it without repeating
-the type. Statements do not use trailing semicolons.
-
 ```text
-intr count = 10
-count = count + 1
-
-strg name = "Ada"
-bool active = true
+int count = 10
 flt ratio = 1.25
+str name = "Ada"
+bool active = true
+int unset            # no initial value: 0 ("" for str, false, [], {} ...)
+
+var score = 100      # the type is taken from the value and then fixed
+dyn flexible = "x"   # any type, can change
+flexible = 42
 ```
+
+Declared types are checked when a variable is declared or assigned, when a
+function is called and when it returns. An `int` is accepted where `flt` is
+expected and converted. Assigning to a name that was never declared creates a
+`dyn` variable.
+
+## Types
+
+| Keyword | Purpose |
+|---|---|
+| `int` | 64-bit integer |
+| `flt` | Floating-point number |
+| `str` | String |
+| `bool` | Boolean |
+| `list` | Ordered, mutable collection |
+| `tupl` | Immutable tuple |
+| `dict` | Dictionary with string keys |
+| `void` | Function returns nothing |
+| `inst` | Any object (an instance, a .NET object or a Python reference) |
+| `var` | Type inferred from the initial value |
+| `dyn` | Dynamic |
+
+Class names are types too: `Helper h = Helper()`. Unions are written
+`(int||str)` in return types. `type(x)` returns the name of a value's type.
 
 ## Literals
 
@@ -78,119 +73,154 @@ flt ratio = 1.25
 |---|---|
 | Integer | `42`, `-7` |
 | Floating point | `3.14`, `-0.5` |
-| String | `"Ada"` |
+| String | `"Ada"` with escapes `\n \t \r \0 \" \\` |
 | Boolean | `true`, `false` |
+| Null | `null` |
 | List | `[1, 2, 3]` |
-| Empty list | `[]` |
+| Tuple | `(1, "one")`, `(1,)`, `()` |
+| Dictionary | `{ name: "Ada", "age": 36 }` |
 
-Numbers containing a decimal point are doubles. Whole numbers are integers.
-String literals use double quotes.
+Numbers are printed with a dot and no locale: `1.5`, never `1,5`. A `flt` always
+prints with a decimal point (`4.0`).
 
 ## Operators
 
 | Category | Operators |
 |---|---|
-| Arithmetic | `+`, `-`, `*`, `/` |
+| Arithmetic | `+`, `-`, `*`, `/`, `//`, `%`, `**` |
 | Comparison | `==`, `!=`, `<`, `<=`, `>`, `>=` |
-| Boolean | `&&`, `||`, `!` |
+| Boolean | `&&`, `!`, `\|?\|` or `\|\|` (or), `\|x\|` (exclusive or) |
 | Assignment | `=` |
+| Lambda | `=>` |
 
-Multiplication and division bind more tightly than addition and subtraction.
-Comparisons are evaluated after arithmetic. Use parentheses to group expressions.
+- `/` always gives a `flt`; `//` is floor division and `%` follows the sign of
+  the right operand (`-7 // 2` is `-4`, `-7 % 3` is `2`).
+- `**` is right-associative and binds tighter than unary minus: `2 ** 3 ** 2`
+  is `512`, `-2 ** 2` is `-4`. Integer overflow is an error, except for `**`
+  which then continues as `flt`.
+- `+` joins strings (`"a" + 1` is `"a1"`) and concatenates two lists or two
+  tuples. `"ab" * 3` repeats a string.
+- `&&` and `||` stop as soon as the result is known.
 
-```text
-intr result = (10 + 5) * 2
-bool allowed = result >= 20 && result != 100
-```
+Precedence, from highest: unary `-` / `!`, `**`, `* / // %`, `+ -`, comparisons,
+`&&`, `|?|` `|x|` `||`.
 
-`||` has two meanings: boolean OR in an expression and union separator in a
-method return type.
-
-## Methods and calls
-
-Call a module method with dot syntax:
-
-```text
-flt root = MathModule.sqrt(81)
-print(root)
-```
-
-Construct a class with `ClassName()` and call its methods:
+## Functions
 
 ```text
-class Helper {
-    def void greet() {
-        print("Hello")
-    }
+def int add(int left, int right) {
+    left + right                  # the last expression is the result
 }
 
-class Program {
-    def void Main() {
-        Helper h = Helper()
-        h.greet()
-    }
+def int fact(int n) {
+    if (n <= 1) { return 1 }
+    return n * fact(n - 1)
 }
+
+print(add(2, 3), add(left = 1, right = 2))   # named arguments
 ```
 
-Use `return` to return a value and omit it for a `void` method.
+- The return type comes first; without one it is `void`. Parameters may omit
+  their type (`def void greet(name)`), which makes them `dyn`.
+- A `void` function returns `null`.
+- Return-type unions: `def (int||str) findValue()`.
+- Recursion is limited to 400 nested calls; going deeper is an error.
+- `async` and `await` are accepted; calls run synchronously, and .NET `Task`
+  results are awaited for you.
 
-## Instance fields
-
-Prefix a dynamic field name with `@`. Fields are stored separately for each
-instance of a non-`Program` class.
+## Classes
 
 ```text
-class Person {
-    def void setName(strg name) {
-        @name = name
-    }
-
-    def strg getName() {
-        return @name
-    }
+class Animal {
+    str name = "unknown"          # field with a default
+    def void init(str n) { @name = n }
+    def str speak() { return @name + " makes a sound" }
 }
+
+class Bird : Animal {             # inheritance
+    def str speak() { return @name + " sings" }
+}
+
+b = Bird("Tweety")                # calling the class creates an instance
+print(b.speak(), b.name)
+b.name = "Polly"
+
+def void @Animal.rename(str n) { @name = n }   # add a method from outside
 ```
 
-## Lists
+- `@name` is the field `name` of the current instance. `@Scope.name` is also
+  accepted.
+- If a class defines `init`, the arguments of `Class(...)` go to it; otherwise
+  it takes none.
+- Fields are initialized base class first.
 
-Square brackets create a list. Items are comma-separated.
+## Lists, tuples and dictionaries
 
 ```text
-list values = [1, 2, 3]
-foreach value in values {
-    print(value)
-}
+list values = [3, 1, 2]
+print(values[0], values[-1], len(values))
+values[1] = 10
+dict user = { name: "Ada" }
+print(user["name"], user.name)    # user.name is user["name"]
+user.age = 36
 ```
 
-List values are generated as `List<object>`. Access an item with bracket
-notation:
+Indexes start at 0; negative indexes count from the end. Reading a missing
+dictionary key is an error.
+
+Built-in methods:
+
+| Value | Methods |
+|---|---|
+| `list` | `add`/`push`, `insert`, `pop`, `remove`, `clear`, `length`, `contains`, `indexOf`, `first`, `last`, `join`, `reverse`, `sort`, `slice`, `map`, `filter`, `each`, `any`, `all`, `reduce`, `sum`, `min`, `max` |
+| `str` | `length`, `upper`, `lower`, `trim`, `split`, `replace`, `contains`, `startsWith`, `endsWith`, `indexOf`, `repeat`, `substring` |
+| `dict` | `keys`, `values`, `items`, `has`, `get`, `set`, `remove`, `clear`, `length` |
+| `tupl` | `length` |
+
+`map`, `filter` and `each` pass `(item)` or `(item, index)` depending on how many
+parameters the callback has. Other methods of .NET strings and lists are also
+reachable (`"abc".ToUpper()`).
+
+Global functions: `len`, `type`, `range`, `str`, `int`, `flt`, `bool`, `list`,
+`tupl`, `dict`. `range(3)` is `[0, 1, 2]`; `range(1, 10, 3)` is `[1, 4, 7]`.
+
+## Lambda expressions
 
 ```text
-intr first = values[0]
+list doubled = rawData.map(val => val * 2)
+sum = (left, right) => left + right
+now = () => 42
 ```
+
+A lambda body is a single expression and captures the variables around it.
 
 ## Imports
 
-Put an `import` directive on its own line to include another source file:
-
 ```text
-import "helpers.vy"
-import helpers
-import tools.math
+loads n:IO                        # a package
+loads f:lib/util.vy               # a Valyrian file (relative to this file)
+loads py:numpy as np              # a Python module
+loads dll:libs/My.dll as my       # a .NET assembly
+loads cs:System.IO.Path as Path   # a .NET type
 ```
 
-A quoted path names a file. Dotted names are converted to folders, and a
-missing `.vy` suffix is added automatically. Paths resolve relative to the
-file containing the directive. Imports are nested and each resolved file is
-loaded only once.
+Loading the same file twice has no effect. `py:`, `dll:` and `cs:` are
+described in [Bridges](bridges.md).
 
-## Comments
+## Decorators
 
-Use `//` for a line comment or `/* ... */` for a block comment.
+Decorators can be applied to functions or classes and use `$name(...)$` syntax:
 
 ```text
-// Line comment
-print("Code")
+$authorize(role = "Admin", strict = true)$
+def void Main() {
+}
+```
 
-/* Block
-   comment */
+They are parsed and kept in the syntax tree. They do not change execution yet.
+
+## Errors
+
+A runtime error stops the program and prints the file, line and column. Use
+`try` / `except` to handle errors (see [Control flow](control-flow.md)). The error
+value is a `str` holding the message.

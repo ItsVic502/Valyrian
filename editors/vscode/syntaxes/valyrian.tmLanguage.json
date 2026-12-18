@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Valyrian",
+  "scopeName": "source.vy",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.vy",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.double.vy",
+      "begin": "\"",
+      "end": "\""
+    },
+    {
+      "name": "constant.numeric.vy",
+      "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    {
+      "name": "constant.language.boolean.vy",
+      "match": "\\b(true|false|null)\\b"
+    },
+    {
+      "name": "storage.type.vy",
+      "match": "\\b(int|flt|str|bool|list|tupl|dict|void|inst|var|dyn)\\b"
+    },
+    {
+      "name": "keyword.control.vy",
+      "match": "\\b(if|else|for|each|in|alonga|try|except|finally|goto|return|break|continue)\\b"
+    },
+    {
+      "name": "keyword.other.async-module.vy",
+      "match": "\\b(async|await|namespace|loads)\\b"
+    },
+    {
+      "name": "entity.name.type.class.vy",
+      "match": "\\b(class)\\b"
+    },
+    {
+      "name": "entity.name.function.vy",
+      "match": "\\b(def)\\b"
+    },
+    {
+      "name": "entity.other.attribute-name.decorator.vy",
+      "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*(\\([^)]*\\))?\\$"
+    },
+    {
+      "name": "variable.language.scope.vy",
+      "match": "@(this|class|[a-zA-Z_][a-zA-Z0-9_]*)"
+    }
+  ]
+}

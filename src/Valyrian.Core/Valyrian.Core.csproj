@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Valyrian</RootNamespace>
+    <AssemblyName>Valyrian.Core</AssemblyName>
+  </PropertyGroup>
+</Project>
